@@ -1,128 +1,338 @@
 /* ==========================================================================
-   Alex V Ajith — Portfolio Interactivity
-   - Navbar scroll state, mobile drawer, scroll-spy & progress line
-   - Role rotator
-   - IntersectionObserver reveal animations
-   - Project category filtering & accessible detail modal
-   - Interactive SVG System Signal Flow explorer
-   - Email copy button & mailto contact composer
+   Alex V Ajith — Portfolio & Living Work Tracker (v2)
+   Single source of truth: data/works.json + data/github-stats.json
+   Deep-linked modal routes: #work/<id>
+   Privacy-friendly click/event tracking hook (GoatCounter-compatible)
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  /* ---------- Data: Project Details ---------- */
-  const PROJECTS = {
-    'digital-brain-ide': {
-      kicker: 'FLAGSHIP OWNERSHIP · LITMUS7 DFI · NOV 2025 – PRESENT',
-      title: 'Digital Brain Graph Web IDE',
-      desc: 'End-to-end graph-based web IDE built inside Litmus7’s Deep Future Intelligence (DFI) AGI Innovation Hub to inspect, visualize, and live-debug a complex neuro-symbolic AI system.',
-      highlights: [
-        'Owned architecture and delivery from UI topology rendering down to backend streaming contracts.',
-        'Integrated Python services, TypeScript web interfaces, and Rust-based GUI bundles for high-responsiveness graph interaction.',
-        'Connected distributed components over REST APIs, gRPC, WebSockets, and Server-Sent Events (SSE) for real-time process observability.',
-        'Partnered across LangGraph orchestration, model serving, Kubernetes MLOps, and security hardening.'
-      ],
-      tags: ['Python', 'TypeScript', 'Rust GUI', 'REST', 'gRPC', 'WebSockets', 'SSE', 'Neuro-Symbolic AI', 'Kubernetes'],
-      links: []
-    },
-    'responsible-ai': {
-      kicker: 'OPEN SOURCE · PUBLIC REPOSITORY · JAVASCRIPT & PYTHON',
-      title: 'Responsible & Ethical AI Lab',
-      desc: 'Interactive static lab website and educator toolkit created for researchers, AI graduate students, and faculty exploring Responsible AI engineering.',
-      highlights: [
-        'Five hands-on browser labs: Fairness & Bias thresholds, XAI additive attribution (LIME/SHAP), Laplace Differential Privacy, Adversarial Robustness, and Model Card Governance.',
-        'Curated historical & regulatory timelines spanning foundational papers, incidents, GDPR, and the EU AI Act.',
-        'Includes Faculty Development Program slides (Responsible_AI_Engineering_FDP.pptx) plus optional LLM attack TUI (llm_attack_tui.py) and key-isolating proxy server.'
-      ],
-      tags: ['JavaScript', 'Python', 'Fairness', 'XAI', 'Differential Privacy', 'Robustness', 'AI Governance'],
-      links: [
-        { label: 'View Repository on GitHub', url: 'https://github.com/darkar18/Responsible_Ethical_AI_Practices' }
-      ]
-    },
-    'prathidhwani-mcp': {
-      kicker: 'OPEN SOURCE WORKSHOP · 7 STARS · PYTHON',
-      title: 'Agentic AI with MCP & Flask',
-      desc: 'Step-by-step Prathidhwani workshop repository demonstrating how to build tool-using, memory-aware AI agents with the Model Context Protocol (MCP) and Flask.',
-      highlights: [
-        'Progressive tutorial modules covering custom MCP servers/clients, conversational memory, and tool calling.',
-        'Multi-agent architecture featuring analytics, chatbot, and writer agents wired behind a Flask WarmUpBot web app.',
-        'Modern Python workflow managed with uv, pytest scaffolding, and Gemini / LangChain-compatible provider setup.'
-      ],
-      tags: ['MCP', 'Python', 'Flask', 'LangChain', 'Gemini API', 'uv', 'Agent Orchestration'],
-      links: [
-        { label: 'View Workshop on GitHub', url: 'https://github.com/darkar18/prathidhwani-session' }
-      ]
-    },
-    'pixl-chatbot': {
-      kicker: 'PRODUCTION SYSTEM · PIXDYNAMICS (PIXL.AI)',
-      title: 'Pixl Agentic Chatbot',
-      desc: 'Configurable backend architecture for a performance-oriented AI chatbot API powering customer-facing LLM workflows.',
-      highlights: [
-        'Designed modular service boundaries for prompt routing, tool integration, and configurable client deployments.',
-        'Integrated retrieval-grounded response workflows with strict evaluation and error-handling guardrails.',
-        'Containerized for reproducible Linux and Docker deployment alongside Kafka event pipelines.'
-      ],
-      tags: ['Python', 'FastAPI / Flask', 'Agentic AI', 'LLM Orchestration', 'Docker', 'Kafka'],
-      links: []
-    },
-    'cognitive-services': {
-      kicker: 'PRODUCTION SUITE · 25 REST ENDPOINTS · PIXDYNAMICS',
-      title: 'Cognitive Services & CRAG Suite',
-      desc: 'Production collection of 25 RESTful cognitive-service endpoints spanning Corrective RAG, document intelligence, vision, and privacy protection.',
-      highlights: [
-        'Engineered a Corrective Retrieval-Augmented Generation (CRAG) pipeline to improve factual grounding over domain knowledge.',
-        'Delivered intelligent document processing, face search, duplicate-record identification, and Aadhaar-document masking APIs.',
-        'Improved service accuracy, response speed, and error rates through iterative model fine-tuning and benchmarking.'
-      ],
-      tags: ['CRAG', 'RAG', 'Document AI', 'Face Search', 'PII Masking', 'REST APIs', 'Fine-Tuning'],
-      links: []
-    },
-    'interface-gan': {
-      kicker: 'OPEN SOURCE · COMPANION TO SPRINGER 2023 PAPER',
-      title: 'Conditional Face Generation (InterFaceGAN++)',
-      desc: 'StyleGAN2 latent-space manipulation and boundary identification experiments exploring semantic disentanglement across facial attributes.',
-      highlights: [
-        'Maps linear semantic boundaries in StyleGAN2 latent space to edit attributes while preserving identity structure.',
-        'Supports attribute classifiers trained with ViT-base features alongside custom SVM boundaries.',
-        'Directly accompanies the Springer 2023 comparative evaluation paper on StyleGAN vs. DCGAN.'
-      ],
-      tags: ['Python', 'PyTorch', 'StyleGAN2', 'ViT', 'Latent-Space Manipulation'],
-      links: [
-        { label: 'interface-gan Repo', url: 'https://github.com/darkar18/interface-gan' },
-        { label: 'style-interface Repo', url: 'https://github.com/darkar18/style-interface' }
-      ]
-    },
-    'baby-cry': {
-      kicker: 'OPEN SOURCE · AUDIO DEEP LEARNING · PYTORCH',
-      title: 'Baby Cry Audio Classification',
-      desc: 'Deep neural network pipeline classifying infant cries into five distinct categories using the Donate a Cry audio corpus.',
-      highlights: [
-        'Extracts MFCC acoustic representations to capture spectral and temporal cues in infant cry audio.',
-        'Trains a sequential PyTorch deep learning classifier across five labeled cry categories.',
-        'Documented in reproducible Jupyter notebooks for experimentation and evaluation.'
-      ],
-      tags: ['Python', 'PyTorch', 'MFCC', 'Sequential Analysis', 'Jupyter Notebook'],
-      links: [
-        { label: 'View Repository on GitHub', url: 'https://github.com/darkar18/Baby-Cry-Audio-Classification' }
-      ]
-    },
-    'traffic-light': {
-      kicker: 'OPEN SOURCE · 2 STARS · COMPUTER VISION',
-      title: 'Adaptive AI Traffic Management',
-      desc: 'Computer vision decision engine designed to manage traffic signal timing efficiently using real-time vehicle detection.',
-      highlights: [
-        'Separate optimized pipelines for daytime (FinaltryDay.py) and nighttime (Finaltrynight.py) traffic conditions.',
-        'Built with OpenCV, cvlib, TensorFlow, and Keras to translate detections into signal-timing decisions.'
-      ],
-      tags: ['Python', 'OpenCV', 'TensorFlow', 'Keras', 'cvlib'],
-      links: [
-        { label: 'View Repository on GitHub', url: 'https://github.com/darkar18/Traffic_light' }
-      ]
+  /* ---------- Analytics Helper (zero-cookie, silent no-op if disabled) ---------- */
+  const trackEvent = (name, label = '') => {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({
+        path: `event/${name}${label ? '/' + label : ''}`,
+        title: `${name}${label ? ': ' + label : ''}`,
+        event: true
+      });
     }
   };
 
-  /* ---------- Data: Interactive Architecture Blueprints ---------- */
+  /* ---------- State ---------- */
+  let WORKS = [];
+  let MILESTONES = [];
+  let GH_STATS = { user: null, repos: {}, generatedAt: null };
+  let activeFilter = 'all';
+  let activeView = 'cards';
+  let lastFocus = null;
+
+  /* ---------- DOM Refs ---------- */
+  const navbar = document.getElementById('navbar');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const navAnchors = document.querySelectorAll('.nav-links .nav-link');
+  const sections = document.querySelectorAll('main section[id]');
+
+  const featuredSlot = document.getElementById('featuredWorkSlot');
+  const worksGrid = document.getElementById('worksGrid');
+  const worksCardsView = document.getElementById('worksCardsView');
+  const worksLedgerView = document.getElementById('worksLedgerView');
+  const worksLedgerBody = document.getElementById('worksLedgerBody');
+  const milestonesList = document.getElementById('milestonesList');
+  const githubSyncStamp = document.getElementById('githubSyncStamp');
+  const heroGithubSummary = document.getElementById('heroGithubSummary');
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const viewBtns = document.querySelectorAll('.toggle-btn');
+
+  const modal = document.getElementById('workModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalKicker = document.getElementById('modalKicker');
+  const modalStatus = document.getElementById('modalStatus');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalNote = document.getElementById('modalNote');
+  const modalHighlights = document.getElementById('modalHighlights');
+  const modalTags = document.getElementById('modalTags');
+  const modalLinks = document.getElementById('modalLinks');
+  const modalShareBtn = document.getElementById('modalShareBtn');
+
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  };
+
+  /* ---------- Utilities ---------- */
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const formatShortDate = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  };
+
+  const statusClass = (status) => `is-${String(status || 'shipped').toLowerCase().replace(/\s+/g, '-')}`;
+
+  const getRepoActivity = (work) => {
+    if (!work.repo || !GH_STATS.repos?.[work.repo]) return null;
+    return GH_STATS.repos[work.repo];
+  };
+
+  /* ---------- Render Counts ---------- */
+  const updateCounts = () => {
+    const counts = {
+      all: WORKS.length,
+      production: WORKS.filter((w) => w.category === 'production').length,
+      research: WORKS.filter((w) => w.category === 'research').length,
+      vision: WORKS.filter((w) => w.category === 'vision').length
+    };
+    const map = { countAll: counts.all, countProduction: counts.production, countResearch: counts.research, countVision: counts.vision };
+    Object.entries(map).forEach(([id, n]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = `(${n})`;
+    });
+  };
+
+  /* ---------- Render Cards & Ledger ---------- */
+  const filteredWorks = () =>
+    activeFilter === 'all' ? WORKS : WORKS.filter((w) => w.category === activeFilter);
+
+  const renderRepoMeta = (work) => {
+    const info = getRepoActivity(work);
+    const parts = [];
+    if (info) {
+      if (info.stars > 0) parts.push(`${info.stars} ★`);
+      if (info.pushedAt) parts.push(`Updated ${formatShortDate(info.pushedAt)}`);
+    } else {
+      parts.push(work.dateLabel || String(work.year));
+    }
+    return parts.join(' · ');
+  };
+
+  const renderWorks = () => {
+    const items = filteredWorks();
+    const featured = activeFilter === 'all' || activeFilter === 'production'
+      ? items.find((w) => w.featured)
+      : null;
+    const gridItems = featured ? items.filter((w) => w.id !== featured.id) : items;
+
+    // Featured Slot
+    if (featured) {
+      featuredSlot.innerHTML = `
+        <article class="featured-card" data-work-id="${esc(featured.id)}" tabindex="0" role="button" aria-label="Open details for ${esc(featured.title)}">
+          ${featured.image ? `
+            <div class="featured-media">
+              <img src="${esc(featured.image)}" alt="${esc(featured.imageAlt || featured.title)}" width="${featured.imageW || 1200}" height="${featured.imageH || 675}" loading="lazy" decoding="async" />
+            </div>` : ''}
+          <div class="featured-body">
+            <div class="card-meta-top">
+              <span class="eyebrow mono">${esc(featured.kicker)}</span>
+              <span class="status-badge mono ${statusClass(featured.status)}">${esc(featured.status)}</span>
+            </div>
+            <h3>${esc(featured.title)}</h3>
+            <p>${esc(featured.summary)}</p>
+            <div class="tag-row">${featured.stack.slice(0, 6).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+            <span class="card-cta">Open work record →</span>
+          </div>
+        </article>`;
+    } else {
+      featuredSlot.innerHTML = '';
+    }
+
+    // Balanced 2-col Cards
+    worksGrid.innerHTML = gridItems.map((w) => `
+      <article class="work-card" data-work-id="${esc(w.id)}" tabindex="0" role="button" aria-label="Open details for ${esc(w.title)}">
+        ${w.image ? `
+          <div class="work-media">
+            <img src="${esc(w.image)}" alt="${esc(w.imageAlt || w.title)}" width="${w.imageW || 1100}" height="${w.imageH || 618}" loading="lazy" decoding="async" />
+          </div>` : ''}
+        <div class="work-body">
+          <div class="card-meta-top">
+            <span class="eyebrow mono">${esc(w.kicker)}</span>
+            <span class="status-badge mono ${statusClass(w.status)}">${esc(w.status)}</span>
+          </div>
+          <h3>${esc(w.title)}</h3>
+          <p>${esc(w.summary)}</p>
+          <div class="tag-row">${w.stack.slice(0, 5).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="work-footer mono">
+            <span>${esc(renderRepoMeta(w))}</span>
+            <span class="card-cta">Details →</span>
+          </div>
+        </div>
+      </article>`).join('');
+
+    // Ledger View (all filtered items sorted newest first)
+    const sorted = [...items].sort((a, b) => (b.year - a.year) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    worksLedgerBody.innerHTML = sorted.map((w) => {
+      const activity = renderRepoMeta(w);
+      return `
+        <tr data-work-id="${esc(w.id)}" tabindex="0" role="button" aria-label="Open ${esc(w.title)}">
+          <td class="mono muted">${esc(w.year)}</td>
+          <td>
+            <div class="ledger-title">${esc(w.title)}</div>
+            <div class="ledger-sub">${esc(w.kicker)}</div>
+          </td>
+          <td class="mono muted">${esc(w.type)}</td>
+          <td><span class="status-badge mono ${statusClass(w.status)}">${esc(w.status)}</span></td>
+          <td class="ledger-stack">${esc(w.stack.slice(0, 3).join(', '))}</td>
+          <td class="mono muted">${esc(activity)}</td>
+          <td class="col-action mono"><span class="accent">View →</span></td>
+        </tr>`;
+    }).join('');
+
+    // Bind open triggers
+    document.querySelectorAll('[data-work-id]').forEach((el) => {
+      const open = () => openWorkModal(el.dataset.workId, true);
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+
+    worksCardsView.hidden = activeView !== 'cards';
+    worksLedgerView.hidden = activeView !== 'ledger';
+  };
+
+  /* ---------- Render Chronological Build & Career Log ---------- */
+  const renderMilestones = () => {
+    milestonesList.innerHTML = MILESTONES.map((m) => `
+      <li class="log-item">
+        <span class="log-date mono">${esc(m.date)}</span>
+        <span class="log-kind mono">${esc(m.kind)}</span>
+        <div class="log-body">
+          <div class="log-title">${esc(m.title)}</div>
+          <p class="log-detail">${esc(m.detail)}</p>
+        </div>
+        ${m.workId ? `<a href="#work/${esc(m.workId)}" class="log-link" data-jump-work="${esc(m.workId)}">Open →</a>` : '<span></span>'}
+      </li>`).join('');
+
+    milestonesList.querySelectorAll('[data-jump-work]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        openWorkModal(a.dataset.jumpWork, true);
+      });
+    });
+  };
+
+  /* ---------- Work Modal + Deep-Link Hash Routing (#work/<id>) ---------- */
+  const openWorkModal = (id, pushHash = false) => {
+    const work = WORKS.find((w) => w.id === id);
+    if (!work) return;
+    lastFocus = document.activeElement;
+
+    modalKicker.textContent = `${work.kicker} · ${work.dateLabel || work.year}`;
+    modalStatus.textContent = work.status;
+    modalStatus.className = `status-badge mono ${statusClass(work.status)}`;
+    modalTitle.textContent = work.title;
+    modalSummary.textContent = work.summary;
+
+    const info = getRepoActivity(work);
+    const notes = [];
+    if (work.note) notes.push(work.note);
+    if (info) {
+      notes.push(`GitHub: ${info.stars} stars · ${info.forks} forks · last pushed ${formatShortDate(info.pushedAt)}`);
+    }
+    if (notes.length) {
+      modalNote.textContent = notes.join('  |  ');
+      modalNote.hidden = false;
+    } else {
+      modalNote.hidden = true;
+    }
+
+    modalHighlights.innerHTML = (work.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
+    modalTags.innerHTML = (work.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+    modalLinks.innerHTML = (work.links || []).map((l) => `
+      <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm ${l.primary ? 'btn-primary' : 'btn-secondary'}" data-track="work_link" data-track-label="${esc(work.id)}">
+        ${esc(l.label)} ↗
+      </a>`).join('');
+
+    modalShareBtn.dataset.shareId = work.id;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalCloseBtn.focus();
+
+    if (pushHash) {
+      history.replaceState(null, '', `#work/${work.id}`);
+    }
+    trackEvent('work_open', work.id);
+  };
+
+  const closeWorkModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (location.hash.startsWith('#work/')) {
+      history.replaceState(null, '', '#works');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  };
+
+  modalCloseBtn.addEventListener('click', closeWorkModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeWorkModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeWorkModal();
+  });
+
+  modalShareBtn.addEventListener('click', async () => {
+    const id = modalShareBtn.dataset.shareId;
+    const url = `${location.origin}${location.pathname}#work/${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Deep link copied');
+      trackEvent('work_share_copy', id);
+    } catch {
+      showToast(url);
+    }
+  });
+
+  const handleHashRoute = () => {
+    const match = location.hash.match(/^#work\/([a-z0-9-]+)$/i);
+    if (match && WORKS.length) openWorkModal(match[1], false);
+  };
+  window.addEventListener('hashchange', handleHashRoute);
+
+  /* ---------- Filters & View Switch ---------- */
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderWorks();
+      trackEvent('filter_click', activeFilter);
+    });
+  });
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeView = btn.dataset.view;
+      viewBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderWorks();
+      trackEvent('view_switch', activeView);
+    });
+  });
+
+  /* ---------- Interactive Architecture Blueprint SVG ---------- */
   const ARCH_BLUEPRINTS = {
     ide: {
       caption: 'Litmus7 DFI Digital Brain IDE — real-time topology visualization & debugging across Python, TypeScript, and Rust GUI bundles.',
@@ -142,7 +352,7 @@
       ]
     },
     crag: {
-      caption: 'PixDynamics CRAG Pipeline — grades retrieved context before generation to reduce hallucinations across domain APIs.',
+      caption: 'PixDynamics CRAG Pipeline — evaluates retrieved context before synthesis to ground responses across domain knowledge.',
       nodes: [
         { x: 24,  y: 66, w: 146, h: 66, title: 'User Query', sub: 'REST · Chatbot API' },
         { x: 226, y: 66, w: 150, h: 66, title: 'Vector Retriever', sub: 'Dense + Metadata' },
@@ -161,7 +371,7 @@
       ]
     },
     mcp: {
-      caption: 'prathidhwani-session MCP Agent Loop — standardized tool discovery, conversational memory, and multi-agent reporting.',
+      caption: 'prathidhwani-session MCP Agent Loop — tool discovery, conversational memory, and multi-agent report generation.',
       nodes: [
         { x: 24,  y: 66, w: 150, h: 66, title: 'Flask Web App', sub: 'WarmUpBot UI' },
         { x: 238, y: 66, w: 164, h: 66, title: 'MCP Client Agent', sub: 'Intent + Memory', accent: true },
@@ -179,122 +389,11 @@
     }
   };
 
-  /* ---------- Navbar, Scroll Progress & Scroll-Spy ---------- */
-  const navbar = document.getElementById('navbar');
-  const scrollProgress = document.getElementById('scrollProgress');
-  const navLinks = document.querySelectorAll('.nav-links .nav-link');
-  const sections = document.querySelectorAll('main section[id]');
-
-  const onScroll = () => {
-    const y = window.scrollY;
-    navbar.classList.toggle('scrolled', y > 24);
-
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? Math.min(100, (y / docH) * 100) : 0;
-    scrollProgress.style.width = `${pct}%`;
-
-    let currentId = 'home';
-    for (const sec of sections) {
-      if (y >= sec.offsetTop - 160) {
-        currentId = sec.id;
-      }
-    }
-    navLinks.forEach((link) => {
-      const target = link.getAttribute('href')?.slice(1);
-      link.classList.toggle('active', target === currentId);
-    });
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- Mobile Menu Drawer ---------- */
-  const menuToggle = document.getElementById('menuToggle');
-  const navContainer = document.getElementById('navLinks');
-
-  const closeMenu = () => {
-    menuToggle.classList.remove('open');
-    navContainer.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  };
-
-  menuToggle.addEventListener('click', () => {
-    const open = !navContainer.classList.contains('open');
-    menuToggle.classList.toggle('open', open);
-    navContainer.classList.toggle('open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-  });
-
-  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
-
-  /* ---------- Rotating Role Headline ---------- */
-  const roleRotator = document.getElementById('roleRotator');
-  const roles = [
-    'Agentic AI Systems',
-    'Graph-Based AI IDEs',
-    'Neuro-Symbolic Models',
-    'Distributed Backends',
-    'Production LLM Pipelines'
-  ];
-  let roleIdx = 0;
-
-  if (roleRotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => {
-      roleRotator.classList.add('switching');
-      setTimeout(() => {
-        roleIdx = (roleIdx + 1) % roles.length;
-        roleRotator.textContent = roles[roleIdx];
-        roleRotator.classList.remove('switching');
-      }, 260);
-    }, 3100);
-  }
-
-  /* ---------- Scroll Reveal Observer ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('in-view'));
-  }
-
-  /* ---------- Project Category Filters ---------- */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const filterTargets = document.querySelectorAll('[data-project-id]');
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-
-      filterTargets.forEach((card) => {
-        const cats = (card.dataset.category || '').split(/\s+/);
-        const show = cat === 'all' || cats.includes(cat);
-        card.classList.toggle('is-hidden', !show);
-      });
-    });
-  });
-
-  /* ---------- Interactive Architecture Blueprint SVG ---------- */
   const archSvg = document.getElementById('archSvg');
   const archCaption = document.getElementById('archCaption');
   const archTabs = document.querySelectorAll('.arch-tab');
 
-  const createSvgEl = (tag, attrs = {}) => {
+  const svgEl = (tag, attrs = {}) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
     return el;
@@ -303,76 +402,34 @@
   const renderArch = (key) => {
     const bp = ARCH_BLUEPRINTS[key];
     if (!bp || !archSvg) return;
-
     archSvg.innerHTML = '';
 
-    // Defs for arrow marker
-    const defs = createSvgEl('defs');
-    const marker = createSvgEl('marker', {
-      id: 'arrowHead',
-      viewBox: '0 0 10 10',
-      refX: '8',
-      refY: '5',
-      markerWidth: '6',
-      markerHeight: '6',
-      orient: 'auto-start-reverse'
-    });
-    marker.appendChild(createSvgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: '#E11D48' }));
+    const defs = svgEl('defs');
+    const marker = svgEl('marker', { id: 'arrowHead', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    marker.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: '#F43F5E' }));
     defs.appendChild(marker);
     archSvg.appendChild(defs);
 
-    // Edges
     bp.edges.forEach((edge) => {
-      archSvg.appendChild(createSvgEl('path', { d: edge.d, class: 'arch-edge' }));
-      archSvg.appendChild(createSvgEl('path', { d: edge.d, class: 'arch-edge-flow', 'marker-end': 'url(#arrowHead)' }));
-
-      // Label placement along path midpoint
-      const pathProbe = createSvgEl('path', { d: edge.d });
-      archSvg.appendChild(pathProbe);
-      const len = pathProbe.getTotalLength();
-      const pt = pathProbe.getPointAtLength(len * 0.5);
-      pathProbe.remove();
-
-      const lbl = createSvgEl('text', {
-        x: pt.x,
-        y: pt.y - 8,
-        class: 'arch-edge-label'
-      });
+      archSvg.appendChild(svgEl('path', { d: edge.d, class: 'arch-edge' }));
+      archSvg.appendChild(svgEl('path', { d: edge.d, class: 'arch-edge-flow', 'marker-end': 'url(#arrowHead)' }));
+      const probe = svgEl('path', { d: edge.d });
+      archSvg.appendChild(probe);
+      const pt = probe.getPointAtLength(probe.getTotalLength() * 0.5);
+      probe.remove();
+      const lbl = svgEl('text', { x: pt.x, y: pt.y - 8, class: 'arch-edge-label' });
       lbl.textContent = edge.label;
       archSvg.appendChild(lbl);
     });
 
-    // Nodes
-    bp.nodes.forEach((node) => {
-      const g = createSvgEl('g', {
-        class: `arch-node${node.accent ? ' is-accent' : ''}`
-      });
-      g.appendChild(createSvgEl('rect', {
-        x: node.x,
-        y: node.y,
-        width: node.w,
-        height: node.h,
-        rx: 8
-      }));
-
-      const title = createSvgEl('text', {
-        x: node.x + node.w / 2,
-        y: node.y + node.h / 2 - 4,
-        'text-anchor': 'middle',
-        class: 'arch-node-title'
-      });
-      title.textContent = node.title;
-
-      const sub = createSvgEl('text', {
-        x: node.x + node.w / 2,
-        y: node.y + node.h / 2 + 15,
-        'text-anchor': 'middle',
-        class: 'arch-node-sub'
-      });
-      sub.textContent = node.sub;
-
-      g.appendChild(title);
-      g.appendChild(sub);
+    bp.nodes.forEach((n) => {
+      const g = svgEl('g', { class: `arch-node${n.accent ? ' is-accent' : ''}` });
+      g.appendChild(svgEl('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 8 }));
+      const t = svgEl('text', { x: n.x + n.w / 2, y: n.y + n.h / 2 - 4, 'text-anchor': 'middle', class: 'arch-node-title' });
+      t.textContent = n.title;
+      const s = svgEl('text', { x: n.x + n.w / 2, y: n.y + n.h / 2 + 15, 'text-anchor': 'middle', class: 'arch-node-sub' });
+      s.textContent = n.sub;
+      g.append(t, s);
       archSvg.appendChild(g);
     });
 
@@ -387,130 +444,143 @@
         t.setAttribute('aria-selected', String(active));
       });
       renderArch(tab.dataset.arch);
+      trackEvent('arch_tab', tab.dataset.arch);
+    });
+  });
+  renderArch('ide');
+
+  /* ---------- Navbar Scroll State & Mobile Drawer ---------- */
+  const onScroll = () => {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 24);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+
+    let current = 'home';
+    for (const sec of sections) {
+      if (y >= sec.offsetTop - 160) current = sec.id;
+    }
+    navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href')?.slice(1) === current));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  menuToggle.addEventListener('click', () => {
+    const open = !navLinks.classList.contains('open');
+    menuToggle.classList.toggle('open', open);
+    navLinks.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  navAnchors.forEach((a) => a.addEventListener('click', () => {
+    menuToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Scroll Reveal (below-the-fold only) ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in-view'));
+  }
+
+  /* ---------- Global Click Tracking + Email Copy ---------- */
+  document.addEventListener('click', (e) => {
+    const tracked = e.target.closest('[data-track]');
+    if (tracked) trackEvent(tracked.dataset.track, tracked.dataset.trackLabel || '');
+  });
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('alexvajith18@gmail.com');
+        showToast('Copied alexvajith18@gmail.com');
+      } catch {
+        showToast('alexvajith18@gmail.com');
+      }
     });
   });
 
-  renderArch('ide');
-
-  /* ---------- Project Detail Modal ---------- */
-  const modal = document.getElementById('projectModal');
-  const modalCloseBtn = document.getElementById('modalCloseBtn');
-  const modalKicker = document.getElementById('modalKicker');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalDesc = document.getElementById('modalDesc');
-  const modalHighlights = document.getElementById('modalHighlights');
-  const modalTags = document.getElementById('modalTags');
-  const modalActions = document.getElementById('modalActions');
-
-  let lastFocus = null;
-
-  const openModal = (id) => {
-    const data = PROJECTS[id];
-    if (!data) return;
-    lastFocus = document.activeElement;
-
-    modalKicker.textContent = data.kicker;
-    modalTitle.textContent = data.title;
-    modalDesc.textContent = data.desc;
-
-    modalHighlights.innerHTML = '';
-    data.highlights.forEach((item) => {
-      const li = document.createElement('li');
-      li.textContent = item;
-      modalHighlights.appendChild(li);
-    });
-
-    modalTags.innerHTML = '';
-    data.tags.forEach((t) => {
-      const span = document.createElement('span');
-      span.className = 'tag';
-      span.textContent = t;
-      modalTags.appendChild(span);
-    });
-
-    modalActions.innerHTML = '';
-    data.links.forEach((lnk, idx) => {
-      const a = document.createElement('a');
-      a.href = lnk.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.className = idx === 0 ? 'btn btn-primary' : 'btn btn-secondary';
-      a.textContent = `${lnk.label} ↗`;
-      modalActions.appendChild(a);
-    });
-
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    modalCloseBtn.focus();
+  /* ---------- Resilient Contact Composer (Gmail Web / Mail App / Copy) ---------- */
+  const form = document.getElementById('contactForm');
+  const readForm = () => {
+    const name = document.getElementById('senderName').value.trim();
+    const email = document.getElementById('senderEmail').value.trim();
+    const subject = document.getElementById('senderSubject').value.trim();
+    const message = document.getElementById('senderMessage').value.trim();
+    return { name, email, subject, message, body: `${message}\n\n—\n${name}\n${email}` };
   };
 
-  const closeModal = () => {
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { subject, body } = readForm();
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=alexvajith18@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    showToast('Opening Gmail draft…');
+    trackEvent('form_submit', 'gmail');
+  });
+
+  document.getElementById('submitMailtoBtn').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    const { subject, body } = readForm();
+    window.location.href = `mailto:alexvajith18@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    trackEvent('form_submit', 'mailto');
+  });
+
+  document.getElementById('submitCopyBtn').addEventListener('click', async () => {
+    if (!form.reportValidity()) return;
+    const { subject, body } = readForm();
+    try {
+      await navigator.clipboard.writeText(`To: alexvajith18@gmail.com\nSubject: ${subject}\n\n${body}`);
+      showToast('Draft copied to clipboard');
+      trackEvent('form_submit', 'copy');
+    } catch {
+      showToast('Copy failed — select message manually');
+    }
+  });
+
+  /* ---------- Bootstrap Data ---------- */
+  const init = async () => {
+    try {
+      const [worksRes, statsRes] = await Promise.all([
+        fetch('data/works.json', { cache: 'no-cache' }),
+        fetch('data/github-stats.json', { cache: 'no-cache' }).catch(() => null)
+      ]);
+
+      if (!worksRes.ok) throw new Error(`works.json HTTP ${worksRes.status}`);
+      const worksData = await worksRes.json();
+      WORKS = worksData.works || [];
+      MILESTONES = worksData.milestones || [];
+
+      if (statsRes && statsRes.ok) {
+        GH_STATS = await statsRes.json();
+        const synced = formatShortDate(GH_STATS.generatedAt);
+        githubSyncStamp.textContent = synced ? `GitHub stats synced ${synced}` : '';
+        if (GH_STATS.user?.publicRepos) {
+          heroGithubSummary.textContent = `${GH_STATS.user.publicRepos} public repos · Springer 2024 DOI`;
+        }
+      } else {
+        githubSyncStamp.textContent = '';
+      }
+
+      updateCounts();
+      renderWorks();
+      renderMilestones();
+      handleHashRoute();
+    } catch (err) {
+      worksGrid.innerHTML = `<p class="muted">Could not load <code>data/works.json</code> (${esc(err.message)}).</p>`;
+      githubSyncStamp.textContent = 'Stats unavailable';
     }
   };
 
-  filterTargets.forEach((card) => {
-    card.addEventListener('click', () => openModal(card.dataset.projectId));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModal(card.dataset.projectId);
-      }
-    });
-  });
-
-  modalCloseBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
-  });
-
-  /* ---------- Toast Helper ---------- */
-  const toast = document.getElementById('toast');
-  let toastTimer = null;
-
-  const showToast = (msg) => {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-  };
-
-  /* ---------- Copy Email Button ---------- */
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', async () => {
-      const email = 'alexvajith18@gmail.com';
-      try {
-        await navigator.clipboard.writeText(email);
-        copyEmailBtn.textContent = 'COPIED';
-        showToast('Email copied to clipboard');
-        setTimeout(() => (copyEmailBtn.textContent = 'COPY'), 1800);
-      } catch {
-        showToast('Copy failed — use alexvajith18@gmail.com');
-      }
-    });
-  }
-
-  /* ---------- Mailto Contact Form ---------- */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      const email = document.getElementById('senderEmail').value.trim();
-      const subject = document.getElementById('senderSubject').value.trim();
-      const message = document.getElementById('senderMessage').value.trim();
-
-      const body = `${message}\n\n—\n${name}\n${email}`;
-      const mailto = `mailto:alexvajith18@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-      showToast('Opening mail client…');
-    });
-  }
+  init();
 })();

@@ -1,0 +1,227 @@
+{
+  "profile": {
+    "name": "Alex V Ajith",
+    "handle": "darkar18",
+    "email": "alexvajith18@gmail.com",
+    "location": "Kochi, Kerala, India",
+    "relocation": "Open to Bengaluru & Remote",
+    "github": "https://github.com/darkar18",
+    "linkedin": "https://www.linkedin.com/in/alex-v-ajith",
+    "cvPath": "assets/Alex_V_Ajith_CV.pdf",
+    "springerDoi": "https://doi.org/10.1007/978-981-97-6581-2_43"
+  },
+  "works": [
+    {
+      "id": "digital-brain-ide",
+      "title": "Digital Brain Graph Web IDE",
+      "kicker": "Production · Litmus7 DFI",
+      "type": "Production",
+      "category": "production",
+      "status": "Active",
+      "year": 2026,
+      "dateLabel": "Nov 2025 – Present",
+      "featured": true,
+      "summary": "End-to-end graph-based web IDE built to explore, visualize, and live-debug a complex neuro-symbolic AI architecture across Python services, TypeScript clients, and Rust GUI bundles.",
+      "highlights": [
+        "Owned architecture and delivery end-to-end from graph topology visualization to real-time streaming backend contracts.",
+        "Bridged Python backends, TypeScript interfaces, and Rust-based GUI bundles over REST APIs, gRPC, WebSockets, and Server-Sent Events (SSE).",
+        "Operated across LangGraph agent orchestration, model fine-tuning/evaluation, Kubernetes MLOps, and security hardening.",
+        "Delivered algorithmic enhancements and security improvements across multiple Digital Brain components."
+      ],
+      "stack": ["Python", "TypeScript", "Rust GUI", "gRPC", "WebSockets", "SSE", "LangGraph", "Kubernetes"],
+      "image": "assets/digital-brain-ide.webp",
+      "imageAlt": "Architectural graph render representing the Digital Brain web IDE",
+      "imageW": 1200,
+      "imageH": 675,
+      "note": "Internal product at Litmus7 DFI (source proprietary).",
+      "links": []
+    },
+    {
+      "id": "responsible-ai-lab",
+      "title": "Responsible & Ethical AI Lab",
+      "kicker": "Open Source · Research Lab & FDP",
+      "type": "Research Lab",
+      "category": "research",
+      "status": "Active",
+      "year": 2026,
+      "dateLabel": "Updated Nov 2026",
+      "featured": false,
+      "repo": "darkar18/Responsible_Ethical_AI_Practices",
+      "summary": "Interactive browser lab and Faculty Development Program (FDP) toolkit for researchers and educators covering Fairness, XAI, Differential Privacy, Adversarial Robustness, and AI Governance.",
+      "highlights": [
+        "Five hands-on browser labs: Fairness & Bias thresholds, XAI additive attribution (LIME/SHAP), Laplace Differential Privacy, Adversarial Robustness, and Model Card Governance.",
+        "Curated timelines spanning foundational papers, real-world incidents, GDPR, and the EU AI Act.",
+        "Includes Faculty Development Program deck (Responsible_AI_Engineering_FDP.pptx) plus optional LLM attack TUI (llm_attack_tui.py) and key-isolating proxy server."
+      ],
+      "stack": ["JavaScript", "Python", "XAI", "Differential Privacy", "AI Governance"],
+      "image": "assets/responsible-ai-lab.webp",
+      "imageAlt": "Sculptural prism representing Responsible AI explainability and balance",
+      "imageW": 1100,
+      "imageH": 619,
+      "links": [
+        { "label": "View Repository", "url": "https://github.com/darkar18/Responsible_Ethical_AI_Practices", "primary": true }
+      ]
+    },
+    {
+      "id": "prathidhwani-mcp",
+      "title": "Agentic AI with MCP & Flask",
+      "kicker": "Workshop · Open Source",
+      "type": "Workshop",
+      "category": "research",
+      "status": "Shipped",
+      "year": 2025,
+      "dateLabel": "Nov 2025",
+      "featured": false,
+      "repo": "darkar18/prathidhwani-session",
+      "summary": "Hands-on Prathidhwani technical workshop teaching Model Context Protocol (MCP) from scratch: custom MCP servers/clients, memory, analytics & writer agents, and a Flask WarmUpBot web app.",
+      "highlights": [
+        "Progressive step-by-step tutorial modules moving from single-turn prompts to custom MCP servers, clients, and persistent conversation memory.",
+        "Multi-agent architecture wiring chatbot, analytics, and report-writer agents behind a Flask web interface.",
+        "Modern Python environment managed with uv, automated test stubs, and Gemini/LangChain integration."
+      ],
+      "stack": ["MCP", "Python", "Flask", "LangChain", "Gemini API", "uv"],
+      "links": [
+        { "label": "View Workshop Repo", "url": "https://github.com/darkar18/prathidhwani-session", "primary": true }
+      ]
+    },
+    {
+      "id": "pixl-agentic-chatbot",
+      "title": "Pixl Agentic Chatbot",
+      "kicker": "Production · PixDynamics (Pixl.ai)",
+      "type": "Production",
+      "category": "production",
+      "status": "Shipped",
+      "year": 2025,
+      "dateLabel": "2024 – Nov 2025",
+      "featured": false,
+      "summary": "Configurable backend architecture for a customer-facing AI chatbot API engineered for structured LLM orchestration, multi-service integration, and performance-oriented deployment.",
+      "highlights": [
+        "Designed modular service boundaries for configurable prompts, tool calling, and client-specific deployments.",
+        "Paired with Corrective RAG retrieval grounding and iterative evaluation to improve answer reliability.",
+        "Containerized for repeatable Linux, Docker, and Kafka-backed microservice environments."
+      ],
+      "stack": ["Python", "Agentic AI", "REST APIs", "Docker", "Kafka", "Linux"],
+      "note": "Proprietary production system at PixDynamics (Pixl.ai).",
+      "links": []
+    },
+    {
+      "id": "cognitive-services-crag",
+      "title": "CRAG & 25 Cognitive Service APIs",
+      "kicker": "Production · PixDynamics (Pixl.ai)",
+      "type": "Production",
+      "category": "production",
+      "status": "Shipped",
+      "year": 2025,
+      "dateLabel": "Nov 2023 – Nov 2025",
+      "featured": false,
+      "summary": "Production suite of 25 RESTful cognitive-service endpoints spanning Corrective RAG, intelligent document processing, face search, duplicate-record identification, and Aadhaar masking.",
+      "highlights": [
+        "Designed and developed a Corrective Retrieval-Augmented Generation (CRAG) solution to improve retrieval-grounded generation.",
+        "Contributed across 25 RESTful cognitive-service endpoints, improving accuracy, response latency, and error rates.",
+        "Fine-tuned, tested, and benchmarked domain-specific models before deploying across Docker, Kafka, and Linux services."
+      ],
+      "stack": ["CRAG", "RAG", "Document AI", "Face Search", "PII Masking", "LLM Fine-Tuning"],
+      "note": "Awarded Innovation & Inspiration Award — Pixl (Dec 2024).",
+      "links": []
+    },
+    {
+      "id": "springer-gan-paper",
+      "title": "StyleGAN vs. DCGAN Comparative Evaluation",
+      "kicker": "Peer-Reviewed Chapter · Springer",
+      "type": "Paper",
+      "category": "research",
+      "status": "Published",
+      "year": 2024,
+      "dateLabel": "Dec 2024 (LNNS)",
+      "featured": false,
+      "repo": "darkar18/interface-gan",
+      "summary": "Published Springer book chapter evaluating generative fidelity, training stability, and latent-space controllability between StyleGAN and DCGAN for synthetic face generation.",
+      "highlights": [
+        "Published in Information System Design: AI and ML Applications (pp. 517–524), DOI: 10.1007/978-981-97-6581-2_43.",
+        "Co-authored with M. Archana, Ashwin Antony Joseph, Alan N. Koshy, et al.",
+        "Backed by open-source PyTorch StyleGAN2 latent-space disentanglement experiments (interface-gan & style-interface)."
+      ],
+      "stack": ["StyleGAN2", "DCGAN", "PyTorch", "ViT", "Latent Space"],
+      "image": "assets/latent-gan-research.webp",
+      "imageAlt": "Minimalist geometric spheres transitioning across a latent space",
+      "imageW": 1100,
+      "imageH": 619,
+      "links": [
+        { "label": "Springer DOI", "url": "https://doi.org/10.1007/978-981-97-6581-2_43", "primary": true },
+        { "label": "interface-gan Code", "url": "https://github.com/darkar18/interface-gan" },
+        { "label": "style-interface Code", "url": "https://github.com/darkar18/style-interface" }
+      ]
+    },
+    {
+      "id": "adas-rust-poc",
+      "title": "ADAS Embedded Rust Safety PoC",
+      "kicker": "Production R&D · Acsia Technologies",
+      "type": "Production",
+      "category": "production",
+      "status": "Shipped",
+      "year": 2023,
+      "dateLabel": "Jun – Nov 2023",
+      "featured": false,
+      "summary": "Embedded automotive software supporting ADAS features plus a Rust proof of concept designed to eliminate memory leaks through compile-time ownership guarantees.",
+      "highlights": [
+        "Contributed to embedded software for Advanced Driver Assistance System (ADAS) features in an automotive production environment.",
+        "Built a Rust proof of concept targeting a memory-safety-oriented component to eliminate leak classes."
+      ],
+      "stack": ["Rust", "Embedded", "ADAS", "Memory Safety"],
+      "note": "Proprietary automotive R&D at Acsia Technologies.",
+      "links": []
+    },
+    {
+      "id": "baby-cry-audio",
+      "title": "Baby Cry Audio Classification",
+      "kicker": "Open Source · Audio ML",
+      "type": "Open Source",
+      "category": "vision",
+      "status": "Archived",
+      "year": 2023,
+      "dateLabel": "Feb 2023",
+      "featured": false,
+      "repo": "darkar18/Baby-Cry-Audio-Classification",
+      "summary": "PyTorch deep neural network classifying infant cries into five distinct categories on the Donate a Cry corpus using MFCC acoustic features and sequential analysis.",
+      "highlights": [
+        "Extracted MFCC spectral-temporal features from raw audio clips across five labeled cry classes.",
+        "Trained and evaluated a sequential PyTorch deep learning model in reproducible Jupyter notebooks."
+      ],
+      "stack": ["PyTorch", "MFCC", "Audio ML", "Jupyter"],
+      "links": [
+        { "label": "View Repository", "url": "https://github.com/darkar18/Baby-Cry-Audio-Classification", "primary": true }
+      ]
+    },
+    {
+      "id": "adaptive-traffic-cv",
+      "title": "Adaptive AI Traffic Management",
+      "kicker": "Open Source · Computer Vision",
+      "type": "Open Source",
+      "category": "vision",
+      "status": "Archived",
+      "year": 2021,
+      "dateLabel": "Dec 2021",
+      "featured": false,
+      "repo": "darkar18/Traffic_light",
+      "summary": "Computer vision system optimizing traffic signal decisions using dedicated daytime and nighttime vehicle detection pipelines built with OpenCV and TensorFlow.",
+      "highlights": [
+        "Separate tuned models for daytime (FinaltryDay.py) and nighttime (Finaltrynight.py) vehicle detection.",
+        "Translates detected vehicle density directly into signal-timing decisions."
+      ],
+      "stack": ["Python", "OpenCV", "TensorFlow", "cvlib"],
+      "links": [
+        { "label": "View Repository", "url": "https://github.com/darkar18/Traffic_light", "primary": true }
+      ]
+    }
+  ],
+  "milestones": [
+    { "date": "Nov 2026", "kind": "Release", "title": "Updated Responsible & Ethical AI Lab", "detail": "Interactive Fairness, XAI, Differential Privacy, Robustness & Governance labs plus FDP materials.", "workId": "responsible-ai-lab" },
+    { "date": "Nov 2025", "kind": "Role", "title": "Joined Litmus7 — Research Engineer (DFI AGI Hub)", "detail": "Leading end-to-end architecture for the Digital Brain graph-based web IDE and neuro-symbolic AI engineering." , "workId": "digital-brain-ide" },
+    { "date": "Nov 2025", "kind": "Workshop", "title": "Published Prathidhwani MCP & Flask Workshop", "detail": "Open-source hands-on repo teaching Model Context Protocol, custom servers, and multi-agent apps.", "workId": "prathidhwani-mcp" },
+    { "date": "Dec 2024", "kind": "Award", "title": "Innovation & Inspiration Award — PixDynamics (Pixl.ai)", "detail": "Recognized for engineering impact on agentic AI workflows and cognitive service endpoints.", "workId": "cognitive-services-crag" },
+    { "date": "Dec 2024", "kind": "Paper", "title": "Springer Chapter Published (DOI: 10.1007/978-981-97-6581-2_43)", "detail": "Information System Design: AI and ML Applications, pp. 517–524.", "workId": "springer-gan-paper" },
+    { "date": "Nov 2023", "kind": "Role", "title": "Joined PixDynamics (Pixl.ai) as AI Developer", "detail": "Built CRAG pipelines, Pixl Agentic Chatbot backend, and 25 REST cognitive services.", "workId": "pixl-agentic-chatbot" },
+    { "date": "Jun 2023", "kind": "Role", "title": "Joined Acsia Technologies as Software Engineer", "detail": "Embedded ADAS automotive software and Rust memory-safety proof of concept.", "workId": "adas-rust-poc" },
+    { "date": "May 2023", "kind": "Education", "title": "B.Tech CSE — Rajagiri School of Engineering & Technology", "detail": "CGPA 7.94 · CSI Tech Lead (2022–23) · NDLI Tech & Marketing Lead." }
+  ]
+}

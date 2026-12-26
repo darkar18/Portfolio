@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-26T03:06:00Z",
+  "user": {
+    "publicRepos": 30,
+    "followers": 17
+  },
+  "repos": {
+    "darkar18/prathidhwani-session": {
+      "stars": 7,
+      "forks": 4,
+      "pushedAt": "2025-11-30T03:03:36Z",
+      "language": "Python"
+    },
+    "darkar18/Responsible_Ethical_AI_Practices": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-17T07:31:55Z",
+      "language": "JavaScript"
+    },
+    "darkar18/interface-gan": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2023-05-02T05:57:23Z",
+      "language": "Python"
+    },
+    "darkar18/style-interface": {
+      "stars": 0,
+      "forks": 1,
+      "pushedAt": "2023-06-22T04:46:59Z",
+      "language": "Python"
+    },
+    "darkar18/Baby-Cry-Audio-Classification": {
+      "stars": 0,
+      "forks": 1,
+      "pushedAt": "2023-02-18T07:04:37Z",
+      "language": "Jupyter Notebook"
+    },
+    "darkar18/Traffic_light": {
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2021-12-25T03:54:54Z",
+      "language": "Python"
+    }
+  }
+}
