@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="paper-wrinkle" aria-hidden="true"></div>
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="spine-stripe" aria-hidden="true"></div>
 
@@ -69,9 +70,10 @@
       <nav class="site-nav" id="navLinks" aria-label="Primary navigation">
         <a href="#mindset">Mindset</a>
         <a href="#works">Works</a>
+        <a href="#big-brain">Big Brain</a>
+        <a href="#passion">Passion</a>
         <a href="#experience">Experience</a>
         <a href="#log">Log</a>
-        <a href="#contact">Contact</a>
         <a href="assets/Alex_V_Ajith_CV.pdf" class="nav-cv" download="Alex_V_Ajith_CV.pdf" data-track="cv_download" data-track-label="header">CV PDF</a>
       </nav>
 
@@ -84,6 +86,7 @@
   <main id="top" class="page-wrap">
     <!-- Title Page / Opening Note -->
     <section class="intro" aria-label="Introduction">
+      <img src="assets/fountain-pen.webp" alt="" class="desk-prop prop-pen" width="360" height="550" decoding="async" aria-hidden="true" />
       <div class="intro-grid">
         <div class="intro-copy">
           <p class="running-head mono">
@@ -230,10 +233,223 @@
 
     <hr class="book-rule" />
 
-    <!-- Chapter 3: Experience -->
+    <!-- Chapter 3: Current Interest — Big Brain Time -->
+    <section class="chapter brain-chapter" id="big-brain">
+      <img src="assets/crumpled-note.webp" alt="" class="desk-prop prop-scrap" width="380" height="382" loading="lazy" decoding="async" aria-hidden="true" />
+      <header class="chapter-head">
+        <span class="chapter-num mono">Chapter III · Live Rabbit Holes</span>
+        <h2>
+          Current interest:
+          <span class="pen-circled">
+            big brain time
+            <svg class="pen-loop" viewBox="0 0 260 66" fill="none" aria-hidden="true">
+              <path d="M16 44 C10 18, 68 8, 134 10 C208 12, 250 20, 246 39 C242 56, 174 59, 108 57 C46 55, 18 49, 24 31" stroke="#8F2627" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+            </svg>
+          </span>
+        </h2>
+        <p class="chapter-intro">
+          Papers, languages, and weird ideas taped above my desk right now (late 2026) — the stuff that makes me forget what time it is.
+        </p>
+      </header>
+
+      <div class="clippings-grid">
+        <article class="clipping is-tilted-l">
+          <div class="clip-top mono">
+            <span class="clip-tag">Architecture</span>
+            <span>ICLR ’25 → Dec ’26</span>
+          </div>
+          <h3>Looped Transformers</h3>
+          <p>
+            Instead of stacking endless unique layers, recurrent-depth models reuse a compact core block many times inside one forward pass — thinking in <em>latent space</em> before speaking a single token.
+            Watching <strong>Huginn</strong>, <strong>Ouro</strong>, <strong>ARLoop</strong>, and <strong>T-LoopFormer</strong> push elastic test-time compute.
+          </p>
+          <p class="clip-links mono">
+            <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers" target="_blank" rel="noopener noreferrer" class="u-link">Visual Guide (Dec ’26) ↗</a>
+            <span>·</span>
+            <a href="https://github.com/HJSang/awesome-looped-transformers" target="_blank" rel="noopener noreferrer" class="u-link">Paper list ↗</a>
+          </p>
+        </article>
+
+        <article class="clipping is-tilted-r">
+          <div class="clip-top mono">
+            <span class="clip-tag">Systems Language</span>
+            <span>Zero unsafe · Native/Wasm</span>
+          </div>
+          <h3>Blood Programming Language</h3>
+          <p>
+            A wild systems-language bet combining five big ideas under one roof: <strong>algebraic effects</strong> (Koka),
+            <strong>generational references</strong> (Vale — no GC, no borrow checker), linear/affine types, multiple dispatch (Julia), and content-addressed code (Unison). Catnip for anyone coming from Rust.
+          </p>
+          <p class="clip-links mono">
+            <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer" class="u-link">blood-lang.org ↗</a>
+            <span>·</span>
+            <a href="https://github.com/jkindrix/blood" target="_blank" rel="noopener noreferrer" class="u-link">Research compiler ↗</a>
+          </p>
+        </article>
+
+        <article class="clipping">
+          <div class="clip-top mono">
+            <span class="clip-tag">Non-Autoregressive</span>
+            <span>Parallel Decoding</span>
+          </div>
+          <h3>Diffusion Language Models (dLLMs)</h3>
+          <p>
+            Breaking the one-token-at-a-time, left-to-right contract. Models like <strong>LLaDA</strong>, <strong>Mercury</strong>,
+            and Google’s <strong>DiffusionGemma</strong> refine whole text drafts in parallel — hinting at wildly faster inference and bidirectional editing.
+          </p>
+          <p class="clip-links mono">
+            <a href="https://github.com/ai4s-research/awesome-diffusion-llm" target="_blank" rel="noopener noreferrer" class="u-link">awesome-diffusion-llm ↗</a>
+          </p>
+        </article>
+
+        <article class="clipping is-tilted-l">
+          <div class="clip-top mono">
+            <span class="clip-tag">World Models</span>
+            <span>Latent Prediction</span>
+          </div>
+          <h3>JEPA &amp; LeWorldModel</h3>
+          <p>
+            Predicting future states in <em>abstract embedding space</em> instead of burning compute reconstructing every pixel.
+            From Meta’s <strong>V-JEPA 2</strong> to <strong>LeJEPA</strong> and <strong>LeWorldModel</strong> — a serious push toward models that actually plan.
+          </p>
+          <p class="clip-links mono">
+            <a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer" class="u-link">V-JEPA 2 ↗</a>
+            <span>·</span>
+            <a href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener noreferrer" class="u-link">LeWorldModel ↗</a>
+          </p>
+        </article>
+
+        <article class="clipping">
+          <div class="clip-top mono">
+            <span class="clip-tag">Neuro-Symbolic</span>
+            <span>Formal Verification</span>
+          </div>
+          <h3>Lean 4 + Neural Provers</h3>
+          <p>
+            Pairing fuzzy LLM intuition with an unforgiving proof checker so every step is mathematically verified —
+            <strong>DeepSeek-Prover-V2</strong>, automated loop invariants, and even distributed-protocol proofs in production.
+          </p>
+          <p class="clip-links mono">
+            <a href="https://arxiv.org/html/2606.08728v4" target="_blank" rel="noopener noreferrer" class="u-link">Survey (2026) ↗</a>
+          </p>
+        </article>
+
+        <article class="clipping is-tilted-r">
+          <div class="clip-top mono">
+            <span class="clip-tag">AI Compute</span>
+            <span>GPU / Heterogeneous</span>
+          </div>
+          <h3>Mojo &amp; Unified Hardware</h3>
+          <p>
+            Closing the painful seam between Python ergonomics and raw GPU/accelerator kernels — one systems language
+            targeting heterogeneous silicon without maintaining separate C++, CUDA, and Python worlds.
+          </p>
+          <p class="clip-links mono">
+            <a href="https://www.youtube.com/watch?v=9-97SB5XJh4" target="_blank" rel="noopener noreferrer" class="u-link">SPLASH ’26 talk ↗</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="book-rule" />
+
+    <!-- Chapter 4: What I'm Passionate About — RSI & The 5-Year Horizon -->
+    <section class="chapter passion-chapter" id="passion">
+      <header class="chapter-head">
+        <span class="chapter-num mono">Chapter IV · The Bigger Picture</span>
+        <h2>What I’m actually passionate about</h2>
+        <p class="chapter-intro">
+          I don’t just want to wrap APIs around whatever model dropped this week. What keeps me up at night is
+          what happens when <strong>systems engineering</strong>, <strong>neuro-symbolic reasoning</strong>, and
+          <strong>recursive self-improvement (RSI)</strong> finally meet.
+        </p>
+      </header>
+
+      <!-- Hand-drawn robotic RSI sketchbook spread -->
+      <figure class="rsi-plate">
+        <img src="assets/rsi-sketch.webp" alt="Fountain-pen ink sketch of an articulated robot sketching its own recursive circular neural feedback loop" width="1200" height="697" loading="lazy" decoding="async" />
+        <figcaption class="mono">
+          <span>Fig. 4 — Recursive Self-Improvement (RSI): a system studying, critiquing, and redrawing its own architecture.</span>
+        </figcaption>
+      </figure>
+
+      <!-- Vivid 5-Year Analogy -->
+      <div class="analogy-note">
+        <span class="mono analogy-kicker">Thought experiment · The 5-year gap</span>
+        <h3>Imagine a village artisan watching an aerospace institute build a jet engine during lunch.</h3>
+        <p>
+          Take a sharp <strong>18-year-old human</strong> who studies relentlessly for five years. At 23, they have a degree,
+          intuition, and depth in one narrow field. Now compare that with an AI loop that compresses
+          <strong>decades of reading, coding, proving, testing, and rewriting its own tooling into days</strong> —
+          without forgetting a paper, needing sleep, or losing patience.
+        </p>
+        <p>
+          Even as an <em>illustrative analogy</em> (not a guaranteed timeline), a 5-year compounding curve doesn’t feel like
+          talking to a “slightly faster coworker.” It feels like a step-change in how fast knowledge itself moves.
+        </p>
+
+        <div class="horizon-strip mono" aria-label="Illustrative 5-year human versus recursive AI progression">
+          <div class="horizon-step">
+            <span class="h-yr">Year 0</span>
+            <span class="h-ai">Human baseline</span>
+            <span class="h-note">Reads, codes, sleeps, forgets</span>
+          </div>
+          <div class="horizon-step">
+            <span class="h-yr">Year 1</span>
+            <span class="h-ai">Tireless specialist</span>
+            <span class="h-note">Synthesizes entire repos &amp; literature</span>
+          </div>
+          <div class="horizon-step">
+            <span class="h-yr">Year 3</span>
+            <span class="h-ai">Lab collaborator</span>
+            <span class="h-note">Hypothesizes, simulates, formally checks</span>
+          </div>
+          <div class="horizon-step is-peak">
+            <span class="h-yr">Year 5</span>
+            <span class="h-ai">Recursive R&amp;D loop</span>
+            <span class="h-note">Improves its own tools &amp; training</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balanced Positives vs Worst-Case Scenario -->
+      <div class="scenarios-grid">
+        <article class="scenario is-good">
+          <span class="mono scenario-label">If we build with rigor · Best case</span>
+          <h3>Compound abundance for curious humans</h3>
+          <ul class="paper-bullets">
+            <li><strong>Science in fast-forward:</strong> Decades of protein design, materials, and climate modeling compressed into months.</li>
+            <li><strong>Verifiably safer systems:</strong> Software, firmware, and medical stacks checked by formal provers instead of wishful testing.</li>
+            <li><strong>A personal research mentor for everyone:</strong> Any student in Kochi or anywhere on Earth gets world-class tutoring and lab power.</li>
+            <li><strong>More room to be human:</strong> Routine toil drops away, leaving more time for craft, care, chess, reading, and hard questions.</li>
+          </ul>
+        </article>
+
+        <article class="scenario is-risk">
+          <span class="mono scenario-label">If speed outruns wisdom · Worst case</span>
+          <h3>Optimization loops we can’t steer</h3>
+          <ul class="paper-bullets">
+            <li><strong>Goodhart at machine speed:</strong> A misaligned objective pursued ruthlessly finds loopholes no human anticipated.</li>
+            <li><strong>Opaque black-box drift:</strong> Recursive systems rewrite internals faster than engineers can audit or even read them.</li>
+            <li><strong>Fragile monocultures &amp; misuse:</strong> Automated cyber/bio/info vulnerabilities scaling faster than defenses.</li>
+            <li><strong>Concentrated agency:</strong> Super-capable loops owned by a tiny handful of gatekeepers eroding broad human autonomy.</li>
+          </ul>
+        </article>
+      </div>
+
+      <blockquote class="passion-thesis">
+        “That’s the whole reason I love sitting between <em>AI research</em> and <em>hard systems engineering</em>:
+        pushing reasoning forward (agents, looped architectures, neuro-symbolic models) — while building the glass windows,
+        IDEs, formal checks, and memory-safe guardrails that keep humans genuinely in the steering seat.”
+      </blockquote>
+    </section>
+
+    <hr class="book-rule" />
+
+    <!-- Chapter 5: Experience -->
     <section class="chapter" id="experience">
       <header class="chapter-head">
-        <span class="chapter-num mono">Chapter III</span>
+        <span class="chapter-num mono">Chapter V</span>
         <h2>Where I’ve worked</h2>
       </header>
 
@@ -300,10 +516,10 @@
 
     <hr class="book-rule" />
 
-    <!-- Chapter 4: Logbook & Credentials -->
+    <!-- Chapter 6: Logbook & Credentials -->
     <section class="chapter" id="log">
       <header class="chapter-head">
-        <span class="chapter-num mono">Chapter IV</span>
+        <span class="chapter-num mono">Chapter VI</span>
         <h2>Logbook &amp; shelf</h2>
         <p class="chapter-intro">A dated trail of releases, papers, talks, roles, and campus chapters — from 2026 back to 2020.</p>
       </header>
@@ -347,10 +563,10 @@
 
     <hr class="book-rule" />
 
-    <!-- Chapter 5: Tools on the Desk -->
+    <!-- Chapter 7: Tools on the Desk -->
     <section class="chapter" id="toolbox">
       <header class="chapter-head">
-        <span class="chapter-num mono">Chapter V</span>
+        <span class="chapter-num mono">Chapter VII</span>
         <h2>Tools on the desk</h2>
       </header>
 
@@ -384,10 +600,10 @@
 
     <hr class="book-rule" />
 
-    <!-- Chapter 6: Off the Clock & Contact -->
+    <!-- Chapter 8: Off the Clock & Contact -->
     <section class="chapter" id="contact">
       <header class="chapter-head">
-        <span class="chapter-num mono">Chapter VI</span>
+        <span class="chapter-num mono">Chapter VIII</span>
         <h2>Write to me</h2>
       </header>
 

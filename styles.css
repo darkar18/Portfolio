@@ -379,7 +379,7 @@ code {
   width: 100%; background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 2px;
   padding: 0.58rem 0.72rem; font-size: 0.94rem; color: var(--ink); resize: vertical;
 }
-.postcard-form input::placeholder, .postcard-form textarea::placeholder { color: #7a7066; }
+.postcard-form input::placeholder, .postcard-form textarea::placeholder { color: #635a50; }
 .postcard-form input:focus, .postcard-form textarea:focus { outline: none; border-color: var(--oxblood); background: #fffdf9; }
 .postcard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; padding-top: 0.2rem; }
 
@@ -421,16 +421,214 @@ code {
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+/* ==========================================================================
+   Tactile Wrinkled Paper, Desk Props, Big Brain Time & RSI Spread
+   ========================================================================== */
+.paper-wrinkle {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: url("assets/paper-wrinkle.webp") center / cover repeat-y;
+  mix-blend-mode: multiply;
+  opacity: 0.36;
+}
+
+.site-header, main, .colophon { position: relative; z-index: 2; }
+
+.intro, .brain-chapter { position: relative; }
+
+/* Real desk props blended cleanly onto warm paper */
+.desk-prop {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  user-select: none;
+  z-index: 1;
+}
+
+.prop-pen {
+  width: 118px;
+  right: -136px;
+  top: 26px;
+  transform: rotate(10deg);
+  opacity: 0.92;
+}
+
+.prop-scrap {
+  width: 146px;
+  right: -158px;
+  top: 12px;
+  transform: rotate(-7deg);
+  opacity: 0.9;
+}
+
+/* Hand-drawn oxblood pen circle on "big brain time" */
+.pen-circled {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.2em;
+  font-style: italic;
+  color: var(--oxblood);
+}
+.pen-loop {
+  position: absolute;
+  inset: -0.22em -0.28em -0.18em -0.24em;
+  width: calc(100% + 0.52em);
+  height: calc(100% + 0.4em);
+  pointer-events: none;
+}
+
+/* Pinned notebook clippings (Big Brain Time) */
+.clippings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 1.45rem;
+}
+.clipping {
+  position: relative;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  padding: 1.35rem 1.35rem 1.15rem;
+  border-radius: 2px;
+  box-shadow: 0 8px 20px -16px rgba(32, 28, 24, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+}
+/* Little translucent masking tape strip */
+.clipping::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 58px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(217, 203, 173, 0.58);
+  border: 1px solid rgba(168, 152, 122, 0.35);
+}
+.clipping.is-tilted-l { transform: rotate(-0.6deg); }
+.clipping.is-tilted-r { transform: rotate(0.7deg); }
+.clipping:hover { transform: rotate(0deg) translateY(-2px); border-color: var(--oxblood); }
+
+.clip-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; color: var(--ink-muted);
+}
+.clip-tag { color: var(--oxblood); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.clipping h3 { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; color: var(--ink); line-height: 1.22; }
+.clipping p { font-size: 0.94rem; color: var(--ink-body); }
+.clipping strong { color: var(--ink); font-weight: 600; }
+.clip-links { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.74rem; color: var(--ink-muted); }
+
+/* Passion / RSI Sketchbook Spread */
+.rsi-plate {
+  margin: 0 0 2rem;
+  padding: 1rem 1rem 0.85rem;
+  background: #fcfaf4;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 12px 28px -22px rgba(32, 28, 24, 0.45);
+}
+.rsi-plate img {
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+.rsi-plate figcaption {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.analogy-note {
+  padding: 1.35rem 1.5rem;
+  background: var(--paper-card);
+  border-left: 3px solid var(--oxblood);
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.75rem;
+}
+.analogy-kicker { display: block; color: var(--oxblood); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
+.analogy-note h3 { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.3vw, 1.62rem); font-weight: 600; color: var(--ink); line-height: 1.25; margin-bottom: 0.75rem; }
+.analogy-note p { font-size: 0.98rem; color: var(--ink-body); margin-bottom: 0.7rem; }
+.analogy-note p:last-of-type { margin-bottom: 1.15rem; }
+
+/* Illustrative 5-year horizon strip */
+.horizon-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--rule);
+}
+.horizon-step {
+  padding: 0.85rem 0.9rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-transform: none;
+}
+.horizon-step.is-peak {
+  background: var(--oxblood-tint);
+  border-right-color: rgba(143, 38, 39, 0.35);
+}
+.h-yr { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--oxblood); font-weight: 500; }
+.h-ai { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 600; color: var(--ink); }
+.h-note { font-family: var(--font-sans); font-size: 0.8rem; color: var(--ink-muted); line-height: 1.38; }
+
+/* Best Case vs Worst Case */
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.scenario {
+  padding: 1.35rem 1.4rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-top-width: 3px;
+}
+.scenario.is-good { border-top-color: var(--sage); }
+.scenario.is-risk { border-top-color: var(--oxblood); }
+.scenario-label { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+.scenario.is-good .scenario-label { color: var(--sage); }
+.scenario.is-risk .scenario-label { color: var(--oxblood); }
+.scenario h3 { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; }
+
+.passion-thesis {
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 2vw, 1.38rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+  padding: 1rem 0 0.2rem 1.35rem;
+  border-left: 2px solid var(--oxblood);
+}
+.passion-thesis em { color: var(--oxblood); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ink-edge-flow { animation: none; }
+}
+
+/* Hide side-margin desk props gracefully on narrower laptops */
+@media (max-width: 1200px) {
+  .prop-pen { right: -12px; top: auto; bottom: 8px; width: 78px; opacity: 0.55; }
+  .prop-scrap { display: none; }
 }
 
 /* Responsive */
 @media (max-width: 780px) {
   .intro-grid { grid-template-columns: 1fr; }
   .author-plate { max-width: 190px; order: -1; }
-  .notes-three, .credentials-two-col, .toolbox-list, .contact-split { grid-template-columns: 1fr; }
+  .prop-pen { display: none; }
+  .notes-three, .credentials-two-col, .toolbox-list, .contact-split, .clippings-grid, .scenarios-grid { grid-template-columns: 1fr; }
+  .clipping.is-tilted-l, .clipping.is-tilted-r { transform: none; }
+  .horizon-strip { grid-template-columns: 1fr 1fr; }
   .career-entry { grid-template-columns: 1fr; gap: 0.5rem; }
   .index-row { grid-template-columns: 48px minmax(0, 1fr); }
   .index-meta { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.65rem; margin-top: 0.25rem; }
@@ -450,5 +648,5 @@ code {
 }
 
 @media (max-width: 640px) {
-  .works-cards { grid-template-columns: 1fr; }
+  .works-cards, .horizon-strip { grid-template-columns: 1fr; }
 }
