@@ -93,9 +93,10 @@
       all: WORKS.length,
       production: WORKS.filter((w) => w.category === 'production').length,
       research: WORKS.filter((w) => w.category === 'research').length,
-      vision: WORKS.filter((w) => w.category === 'vision').length
+      vision: WORKS.filter((w) => w.category === 'vision').length,
+      apps: WORKS.filter((w) => w.category === 'apps').length
     };
-    const map = { countAll: counts.all, countProduction: counts.production, countResearch: counts.research, countVision: counts.vision };
+    const map = { countAll: counts.all, countProduction: counts.production, countResearch: counts.research, countVision: counts.vision, countApps: counts.apps };
     Object.entries(map).forEach(([id, n]) => {
       const el = document.getElementById(id);
       if (el) el.textContent = `(${n})`;

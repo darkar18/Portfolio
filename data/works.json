@@ -94,14 +94,14 @@
       "year": 2025,
       "dateLabel": "2024 – Nov 2025",
       "featured": false,
-      "summary": "Configurable backend architecture for a customer-facing AI chatbot API engineered for structured LLM orchestration, multi-service integration, and performance-oriented deployment.",
+      "summary": "Chief backend architecture design and development for a configurable, no-code-deployable AI chatbot API built for structured LLM orchestration and performance-oriented deployment.",
       "highlights": [
-        "Designed modular service boundaries for configurable prompts, tool calling, and client-specific deployments.",
-        "Paired with Corrective RAG retrieval grounding and iterative evaluation to improve answer reliability.",
-        "Containerized for repeatable Linux, Docker, and Kafka-backed microservice environments."
+        "Served as chief backend architecture designer and developer for the Pixl Agentic Chatbot API.",
+        "Engineered configurable, no-code deployment workflows supporting multi-client integration and tool orchestration.",
+        "Paired with Corrective RAG retrieval grounding and containerized across Docker, Kafka, and Linux environments."
       ],
       "stack": ["Python", "Agentic AI", "REST APIs", "Docker", "Kafka", "Linux"],
-      "note": "Proprietary production system at PixDynamics (Pixl.ai).",
+      "note": "Proprietary production system at PixDynamics (https://pixl.ai/).",
       "links": []
     },
     {
@@ -114,42 +114,43 @@
       "year": 2025,
       "dateLabel": "Nov 2023 – Nov 2025",
       "featured": false,
-      "summary": "Production suite of 25 RESTful cognitive-service endpoints spanning Corrective RAG, intelligent document processing, face search, duplicate-record identification, and Aadhaar masking.",
+      "summary": "Production suite of 25 RESTful cognitive-service endpoints spanning Corrective RAG, intelligent document parsing, face search, RDBMS de-duplication, and Aadhaar masking (images, PDFs, TIFFs).",
       "highlights": [
         "Designed and developed a Corrective Retrieval-Augmented Generation (CRAG) solution to improve retrieval-grounded generation.",
-        "Contributed across 25 RESTful cognitive-service endpoints, improving accuracy, response latency, and error rates.",
-        "Fine-tuned, tested, and benchmarked domain-specific models before deploying across Docker, Kafka, and Linux services."
+        "Improved accuracy, response speed, and error rates across a suite of 25 RESTful cognitive-service endpoints.",
+        "Built AI-based duplicate-record identification across RDBMS tables and trained Aadhaar masking models handling images, PDFs, and TIFFs.",
+        "Fine-tuned, evaluated, and iterated on domain-specific models using PyTorch, quantization/distillation, and serving tooling."
       ],
-      "stack": ["CRAG", "RAG", "Document AI", "Face Search", "PII Masking", "LLM Fine-Tuning"],
+      "stack": ["CRAG", "Document AI", "Face Search", "RDBMS Dedup", "PII Masking", "LLM Fine-Tuning"],
       "note": "Awarded Innovation & Inspiration Award — Pixl (Dec 2024).",
       "links": []
     },
     {
       "id": "springer-gan-paper",
       "title": "StyleGAN vs. DCGAN Comparative Evaluation",
-      "kicker": "Peer-Reviewed Chapter · Springer",
+      "kicker": "Springer Chapter · IRCICD 2023",
       "type": "Paper",
       "category": "research",
       "status": "Published",
       "year": 2024,
-      "dateLabel": "Dec 2024 (LNNS)",
+      "dateLabel": "Apr 2023 / Dec 2024",
       "featured": false,
       "repo": "darkar18/interface-gan",
-      "summary": "Published Springer book chapter evaluating generative fidelity, training stability, and latent-space controllability between StyleGAN and DCGAN for synthetic face generation.",
+      "summary": "Presented at IRCICD 2023 (IRCICD_2023_14) and published as a Springer book chapter comparing StyleGAN and DCGAN fidelity, stability, and latent-space controllability for face generation.",
       "highlights": [
-        "Published in Information System Design: AI and ML Applications (pp. 517–524), DOI: 10.1007/978-981-97-6581-2_43.",
+        "Conference paper IRCICD_2023_14 presented April 23, 2023; published Dec 2024 in Information System Design: AI and ML Applications (pp. 517–524), DOI: 10.1007/978-981-97-6581-2_43.",
         "Co-authored with M. Archana, Ashwin Antony Joseph, Alan N. Koshy, et al.",
-        "Backed by open-source PyTorch StyleGAN2 latent-space disentanglement experiments (interface-gan & style-interface)."
+        "Companion implementation (style-interface & interface-gan, Dec 2022 – May 2023) built with StyleGAN2, PyTorch, Flask, and Colab tunneling for latent-space attribute editing."
       ],
-      "stack": ["StyleGAN2", "DCGAN", "PyTorch", "ViT", "Latent Space"],
+      "stack": ["StyleGAN2", "DCGAN", "PyTorch", "Flask", "Latent Space"],
       "image": "assets/latent-gan-research.webp",
       "imageAlt": "Minimalist geometric spheres transitioning across a latent space",
       "imageW": 1100,
       "imageH": 619,
       "links": [
         { "label": "Springer DOI", "url": "https://doi.org/10.1007/978-981-97-6581-2_43", "primary": true },
-        { "label": "interface-gan Code", "url": "https://github.com/darkar18/interface-gan" },
-        { "label": "style-interface Code", "url": "https://github.com/darkar18/style-interface" }
+        { "label": "style-interface Repo", "url": "https://github.com/darkar18/style-interface" },
+        { "label": "interface-gan Repo", "url": "https://github.com/darkar18/interface-gan" }
       ]
     },
     {
@@ -164,11 +165,11 @@
       "featured": false,
       "summary": "Embedded automotive software supporting ADAS features plus a Rust proof of concept designed to eliminate memory leaks through compile-time ownership guarantees.",
       "highlights": [
-        "Contributed to embedded software for Advanced Driver Assistance System (ADAS) features in an automotive production environment.",
+        "Contributed to embedded software for Advanced Driver Assistance System (ADAS) features at Acsia Technologies (Infopark, Kakkanad).",
         "Built a Rust proof of concept targeting a memory-safety-oriented component to eliminate leak classes."
       ],
       "stack": ["Rust", "Embedded", "ADAS", "Memory Safety"],
-      "note": "Proprietary automotive R&D at Acsia Technologies.",
+      "note": "Proprietary automotive R&D at Acsia Technologies (https://www.acsiatech.com/).",
       "links": []
     },
     {
@@ -179,7 +180,7 @@
       "category": "vision",
       "status": "Archived",
       "year": 2023,
-      "dateLabel": "Feb 2023",
+      "dateLabel": "Nov 2022 – Feb 2023",
       "featured": false,
       "repo": "darkar18/Baby-Cry-Audio-Classification",
       "summary": "PyTorch deep neural network classifying infant cries into five distinct categories on the Donate a Cry corpus using MFCC acoustic features and sequential analysis.",
@@ -193,22 +194,65 @@
       ]
     },
     {
+      "id": "change-it",
+      "title": "Change.it — Civic Issue Platform",
+      "kicker": "Hackathon · Full Stack",
+      "type": "Full Stack",
+      "category": "apps",
+      "status": "Archived",
+      "year": 2022,
+      "dateLabel": "Jun 2022",
+      "featured": false,
+      "repo": "darkar18/Change.it",
+      "summary": "Full-stack hackathon web platform enabling citizens to raise and track environmental and civic-organization change requests.",
+      "highlights": [
+        "Built during a rapid sprint hackathon (June 3–5, 2022) to crowdsource community and environmental demands.",
+        "Implemented full-stack query submission and listing workflows across MongoDB, Express, and JavaScript frontend frameworks (React/Vue)."
+      ],
+      "stack": ["JavaScript", "MongoDB", "Express", "React", "Vue"],
+      "links": [
+        { "label": "View Repository", "url": "https://github.com/darkar18/Change.it", "primary": true }
+      ]
+    },
+    {
+      "id": "amigos-ai-diary",
+      "title": "Amigos — AI Personal Diary App",
+      "kicker": "Open Source · Applied AI App",
+      "type": "Full Stack",
+      "category": "apps",
+      "status": "Archived",
+      "year": 2022,
+      "dateLabel": "Feb – Apr 2022",
+      "featured": false,
+      "repo": "Alan-459/Amigos",
+      "summary": "Personalized cloud diary web app featuring Firebase file storage, an interactive AI journaling assistant, and facial emotion detection for mental-health reflection.",
+      "highlights": [
+        "Multi-device web diary backed by Firebase for storing journal entries and arbitrary personal attachments.",
+        "AI assistant asking contextual follow-up questions to enrich diary entries.",
+        "Webcam-based facial emotion detection logged alongside entries for mental-health trend awareness."
+      ],
+      "stack": ["Python", "Firebase", "Emotion Detection", "Web App"],
+      "links": [
+        { "label": "View Repository", "url": "https://github.com/Alan-459/Amigos", "primary": true }
+      ]
+    },
+    {
       "id": "adaptive-traffic-cv",
-      "title": "Adaptive AI Traffic Management",
+      "title": "Adaptive AI Traffic Control (YOLOv4)",
       "kicker": "Open Source · Computer Vision",
       "type": "Open Source",
       "category": "vision",
       "status": "Archived",
-      "year": 2021,
-      "dateLabel": "Dec 2021",
+      "year": 2020,
+      "dateLabel": "Apr 2020 (rev. Dec 2021)",
       "featured": false,
       "repo": "darkar18/Traffic_light",
-      "summary": "Computer vision system optimizing traffic signal decisions using dedicated daytime and nighttime vehicle detection pipelines built with OpenCV and TensorFlow.",
+      "summary": "Computer vision system using YOLOv4 vehicle detection and dedicated day/night pipelines to reduce junction wait times dynamically.",
       "highlights": [
-        "Separate tuned models for daytime (FinaltryDay.py) and nighttime (Finaltrynight.py) vehicle detection.",
-        "Translates detected vehicle density directly into signal-timing decisions."
+        "Originally prototyped in April 2020 using YOLOv4 and OpenCV to optimize vehicle waiting times at junctions.",
+        "Includes dedicated daytime (FinaltryDay.py) and nighttime (Finaltrynight.py) detection models."
       ],
-      "stack": ["Python", "OpenCV", "TensorFlow", "cvlib"],
+      "stack": ["Python", "YOLOv4", "OpenCV", "TensorFlow", "cvlib"],
       "links": [
         { "label": "View Repository", "url": "https://github.com/darkar18/Traffic_light", "primary": true }
       ]
@@ -216,12 +260,17 @@
   ],
   "milestones": [
     { "date": "Nov 2026", "kind": "Release", "title": "Updated Responsible & Ethical AI Lab", "detail": "Interactive Fairness, XAI, Differential Privacy, Robustness & Governance labs plus FDP materials.", "workId": "responsible-ai-lab" },
-    { "date": "Nov 2025", "kind": "Role", "title": "Joined Litmus7 — Research Engineer (DFI AGI Hub)", "detail": "Leading end-to-end architecture for the Digital Brain graph-based web IDE and neuro-symbolic AI engineering." , "workId": "digital-brain-ide" },
+    { "date": "Nov 2025", "kind": "Role", "title": "Joined Litmus7 — Research Engineer (DFI AGI Hub)", "detail": "Owning end-to-end architecture for the Digital Brain graph-based web IDE and neuro-symbolic AI engineering.", "workId": "digital-brain-ide" },
     { "date": "Nov 2025", "kind": "Workshop", "title": "Published Prathidhwani MCP & Flask Workshop", "detail": "Open-source hands-on repo teaching Model Context Protocol, custom servers, and multi-agent apps.", "workId": "prathidhwani-mcp" },
-    { "date": "Dec 2024", "kind": "Award", "title": "Innovation & Inspiration Award — PixDynamics (Pixl.ai)", "detail": "Recognized for engineering impact on agentic AI workflows and cognitive service endpoints.", "workId": "cognitive-services-crag" },
+    { "date": "Dec 2024", "kind": "Award", "title": "Innovation & Inspiration Award — PixDynamics (Pixl.ai)", "detail": "Recognized for engineering impact on agentic AI workflows and 25 cognitive-service endpoints.", "workId": "cognitive-services-crag" },
     { "date": "Dec 2024", "kind": "Paper", "title": "Springer Chapter Published (DOI: 10.1007/978-981-97-6581-2_43)", "detail": "Information System Design: AI and ML Applications, pp. 517–524.", "workId": "springer-gan-paper" },
-    { "date": "Nov 2023", "kind": "Role", "title": "Joined PixDynamics (Pixl.ai) as AI Developer", "detail": "Built CRAG pipelines, Pixl Agentic Chatbot backend, and 25 REST cognitive services.", "workId": "pixl-agentic-chatbot" },
-    { "date": "Jun 2023", "kind": "Role", "title": "Joined Acsia Technologies as Software Engineer", "detail": "Embedded ADAS automotive software and Rust memory-safety proof of concept.", "workId": "adas-rust-poc" },
-    { "date": "May 2023", "kind": "Education", "title": "B.Tech CSE — Rajagiri School of Engineering & Technology", "detail": "CGPA 7.94 · CSI Tech Lead (2022–23) · NDLI Tech & Marketing Lead." }
+    { "date": "Nov 2023", "kind": "Role", "title": "Joined PixDynamics (Pixl.ai) — InfoPark, Kakkanad", "detail": "Chief backend architect for Pixl Agentic Chatbot, CRAG pipelines, RDBMS dedup, and Aadhaar masking.", "workId": "pixl-agentic-chatbot" },
+    { "date": "Jun 2023", "kind": "Role", "title": "Joined Acsia Technologies — Infopark, Kakkanad", "detail": "Embedded ADAS automotive software and Rust memory-safety proof of concept.", "workId": "adas-rust-poc" },
+    { "date": "May 2023", "kind": "Education", "title": "B.Tech CSE — Rajagiri School of Engineering & Technology", "detail": "CGPA 7.94 · CSI Tech Lead (2022–23) · NDLI Tech & Marketing Lead." },
+    { "date": "Apr 2023", "kind": "Paper", "title": "Presented IRCICD_2023_14 at IRCICD 2023", "detail": "StyleGAN and DCGAN for Face Generation: A Comparative Evaluation.", "workId": "springer-gan-paper" },
+    { "date": "Jan 2023", "kind": "Volunteer", "title": "RSET IEDC — 36-Hr Hackathon & IEDC Summit", "detail": "Volunteered in organizing the 36-hour hackathon and summit logistics." },
+    { "date": "Jun 2022", "kind": "Hackathon", "title": "Built Change.it Civic Issue Platform", "detail": "MERN full-stack hackathon app for environmental and civic-organization petitions.", "workId": "change-it" },
+    { "date": "Apr 2022", "kind": "Project", "title": "Shipped Amigos AI Personal Diary", "detail": "Firebase cloud diary with AI follow-up prompts and emotion detection.", "workId": "amigos-ai-diary" },
+    { "date": "Apr 2020", "kind": "Project", "title": "Prototyped Adaptive AI Traffic Control (YOLOv4)", "detail": "OpenCV + YOLOv4 object detection prototype optimizing junction signal wait times.", "workId": "adaptive-traffic-cv" }
   ]
 }
