@@ -56,6 +56,12 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="paper-wrinkle" aria-hidden="true"></div>
@@ -75,6 +81,10 @@
         <a href="#experience">Experience</a>
         <a href="#log">Log</a>
         <a href="assets/Alex_V_Ajith_CV.pdf" class="nav-cv" download="Alex_V_Ajith_CV.pdf" data-track="cv_download" data-track-label="header">CV PDF</a>
+        <button type="button" class="theme-toggle mono" id="themeToggle" aria-label="Switch to Chalk dark theme" title="Toggle Paper / Chalk theme">
+          <span class="chalk-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="themeToggleLabel">Chalk</span>
+        </button>
       </nav>
 
       <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
@@ -241,7 +251,7 @@
           <span class="pen-circled">
             big brain time
             <svg class="pen-loop" viewBox="0 0 260 66" fill="none" aria-hidden="true">
-              <path d="M16 44 C10 18, 68 8, 134 10 C208 12, 250 20, 246 39 C242 56, 174 59, 108 57 C46 55, 18 49, 24 31" stroke="#8F2627" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+              <path class="pen-loop-path" d="M16 44 C10 18, 68 8, 134 10 C208 12, 250 20, 246 39 C242 56, 174 59, 108 57 C46 55, 18 49, 24 31" stroke-width="2.2" stroke-linecap="round" />
             </svg>
           </span>
         </h2>
@@ -368,10 +378,13 @@
         <svg class="rsi-svg" viewBox="0 0 840 310" width="100%" role="img" aria-label="Hand-inked engineering sketch of a Recursive Self-Improvement (RSI) loop with formal verifier gate and human oversight">
           <defs>
             <marker id="rsiInkArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 1 L10 5 L0 9 z" fill="#201C18" />
+              <path d="M0 1 L10 5 L0 9 z" class="rsi-mk-ink" />
             </marker>
             <marker id="rsiRedArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 1 L10 5 L0 9 z" fill="#8F2627" />
+              <path d="M0 1 L10 5 L0 9 z" class="rsi-mk-accent" />
+            </marker>
+            <marker id="rsiSkyArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" class="rsi-mk-sky" />
             </marker>
             <filter id="sketchWobble" x="-2%" y="-2%" width="104%" height="104%">
               <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
@@ -379,62 +392,62 @@
             </filter>
           </defs>
 
-          <!-- Faint graph-paper margin ticks -->
-          <g stroke="#D5CBB8" stroke-width="0.9" opacity="0.55">
+          <!-- Faint guide ticks -->
+          <g class="rsi-grid-ticks">
             <line x1="20" y1="26" x2="820" y2="26" stroke-dasharray="4 6" />
             <line x1="20" y1="284" x2="820" y2="284" stroke-dasharray="4 6" />
           </g>
 
           <g filter="url(#sketchWobble)">
-            <!-- Node 1: Model / Agent v_t -->
-            <rect x="44" y="98" width="160" height="84" rx="4" fill="#FBF8F1" stroke="#201C18" stroke-width="1.8" />
+            <!-- Node 1: Model / Agent v(t) -->
+            <rect x="44" y="98" width="160" height="84" rx="4" class="rsi-box" />
             <text x="124" y="130" text-anchor="middle" class="rsi-node-title">System v(t)</text>
             <text x="124" y="150" text-anchor="middle" class="rsi-node-sub">model + tools + code</text>
             <text x="124" y="168" text-anchor="middle" class="rsi-node-tiny">reads, plans, executes</text>
 
-            <!-- Node 2: Self-Research & Rewrite -->
-            <rect x="262" y="98" width="174" height="84" rx="4" fill="#FBF8F1" stroke="#201C18" stroke-width="1.8" />
-            <text x="349" y="130" text-anchor="middle" class="rsi-node-title">Propose Upgrade</text>
+            <!-- Node 2: Propose Upgrade -->
+            <rect x="262" y="98" width="174" height="84" rx="4" class="rsi-box rsi-box-sky" />
+            <text x="349" y="130" text-anchor="middle" class="rsi-node-title rsi-sky">Propose Upgrade</text>
             <text x="349" y="150" text-anchor="middle" class="rsi-node-sub">rewrites kernels, data,</text>
             <text x="349" y="168" text-anchor="middle" class="rsi-node-tiny">prompts &amp; architecture</text>
 
-            <!-- Node 3: Verifier / Eval Gate (Oxblood highlighted!) -->
-            <rect x="494" y="92" width="150" height="96" rx="4" fill="#F6E9E8" stroke="#8F2627" stroke-width="2" />
+            <!-- Node 3: Verifier / Eval Gate -->
+            <rect x="494" y="92" width="150" height="96" rx="4" class="rsi-box rsi-box-gate" />
             <text x="569" y="124" text-anchor="middle" class="rsi-node-title rsi-red">Verifier Gate</text>
             <text x="569" y="144" text-anchor="middle" class="rsi-node-sub">evals · Lean 4 proofs</text>
             <text x="569" y="162" text-anchor="middle" class="rsi-node-tiny">benchmarks &amp; safety</text>
             <text x="569" y="179" text-anchor="middle" class="rsi-node-tiny rsi-red">← bottleneck we build</text>
 
-            <!-- Node 4: Stronger System v_{t+1} -->
-            <rect x="700" y="98" width="110" height="84" rx="4" fill="#FBF8F1" stroke="#201C18" stroke-width="1.8" />
-            <text x="755" y="132" text-anchor="middle" class="rsi-node-title">v(t + 1)</text>
+            <!-- Node 4: v(t + 1) -->
+            <rect x="700" y="98" width="110" height="84" rx="4" class="rsi-box rsi-box-next" />
+            <text x="755" y="132" text-anchor="middle" class="rsi-node-title rsi-yellow">v(t + 1)</text>
             <text x="755" y="152" text-anchor="middle" class="rsi-node-sub">faster &amp;</text>
             <text x="755" y="168" text-anchor="middle" class="rsi-node-tiny">more capable</text>
 
             <!-- Forward Arrows -->
-            <path d="M204 140 L260 140" stroke="#201C18" stroke-width="1.7" fill="none" marker-end="url(#rsiInkArrow)" />
-            <path d="M436 140 L492 140" stroke="#201C18" stroke-width="1.7" fill="none" marker-end="url(#rsiInkArrow)" />
-            <path d="M644 140 L698 140" stroke="#201C18" stroke-width="1.7" fill="none" marker-end="url(#rsiInkArrow)" />
+            <path d="M204 140 L260 140" class="rsi-line-ink" marker-end="url(#rsiInkArrow)" />
+            <path d="M436 140 L492 140" class="rsi-line-sky" marker-end="url(#rsiSkyArrow)" />
+            <path d="M644 140 L698 140" class="rsi-line-accent" marker-end="url(#rsiRedArrow)" />
 
             <!-- Compounding Recursive Feedback Loop (Top Arc) -->
-            <path d="M755 96 C755 24, 124 24, 124 94" stroke="#8F2627" stroke-width="2" stroke-dasharray="8 6" fill="none" marker-end="url(#rsiRedArrow)" />
-            <rect x="305" y="28" width="276" height="28" rx="3" fill="#F6F1E7" stroke="#D5CBB8" stroke-width="1" />
+            <path d="M755 96 C755 24, 124 24, 124 94" class="rsi-arc" stroke-dasharray="8 6" marker-end="url(#rsiRedArrow)" />
+            <rect x="296" y="28" width="294" height="28" rx="3" class="rsi-label-bg" />
             <text x="443" y="46" text-anchor="middle" class="rsi-arc-label">↻  each cycle accelerates the next (compounding)</text>
 
             <!-- Rejection / Debug Loop back from Verifier to Propose -->
-            <path d="M569 188 C569 224, 349 224, 349 186" stroke="#61584F" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#rsiInkArrow)" />
+            <path d="M569 188 C569 224, 349 224, 349 186" class="rsi-line-fail" stroke-dasharray="4 4" marker-end="url(#rsiSkyArrow)" />
             <text x="459" y="218" text-anchor="middle" class="rsi-small-note">fail check → reject &amp; inspect</text>
 
             <!-- Human Oversight / IDE Glass Window (Bottom) -->
-            <rect x="278" y="236" width="332" height="40" rx="3" fill="#EEF3EE" stroke="#2E5938" stroke-width="1.5" />
+            <rect x="278" y="236" width="332" height="40" rx="3" class="rsi-box-human" />
             <text x="444" y="261" text-anchor="middle" class="rsi-human-label">Human-in-the-loop: IDE, observability &amp; kill switch</text>
-            <path d="M569 236 L569 192" stroke="#2E5938" stroke-width="1.35" stroke-dasharray="3 3" fill="none" />
-            <path d="M124 256 L278 256" stroke="#2E5938" stroke-width="1.35" stroke-dasharray="3 3" fill="none" />
-            <path d="M124 256 L124 186" stroke="#2E5938" stroke-width="1.35" stroke-dasharray="3 3" fill="none" />
+            <path d="M569 236 L569 192" class="rsi-line-human" stroke-dasharray="3 3" />
+            <path d="M124 256 L278 256" class="rsi-line-human" stroke-dasharray="3 3" />
+            <path d="M124 256 L124 186" class="rsi-line-human" stroke-dasharray="3 3" />
           </g>
 
           <!-- Handwritten margin callouts -->
-          <text x="48" y="78" class="rsi-margin-note">margin note: speed × trust</text>
+          <text x="48" y="78" class="rsi-margin-note rsi-lav">margin note: speed × trust</text>
           <text x="646" y="78" class="rsi-margin-note">if skipped → drift!</text>
         </svg>
         <figcaption class="mono">

@@ -426,14 +426,46 @@ code {
    ========================================================================== */
 .paper-wrinkle {
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: url("assets/paper-wrinkle.webp") center / cover repeat-y;
+  background: url("assets/paper-creased.webp") center / cover repeat-y;
   mix-blend-mode: multiply;
-  opacity: 0.36;
+  opacity: 0.56;
+  filter: contrast(1.18);
 }
 
 .site-header, main, .colophon { position: relative; z-index: 2; }
 
-.intro, .brain-chapter { position: relative; }
+.intro { position: relative; }
+
+/* Distinctively wrinkled & quarter-folded unfolded sheet for Big Brain Time */
+.brain-chapter {
+  position: relative;
+  margin-block: 2.2rem;
+  margin-inline: -1.15rem;
+  padding: clamp(2.1rem, 4.5vw, 3rem) clamp(1.35rem, 3.6vw, 2.35rem);
+  background-color: #f8f3e8;
+  background-image:
+    /* Horizontal quarter-fold crease (valley shadow + highlight lip) */
+    linear-gradient(180deg, transparent 49.2%, rgba(72, 58, 42, 0.085) 49.8%, rgba(255, 253, 248, 0.72) 50.2%, transparent 51.3%),
+    /* Vertical center-fold crease */
+    linear-gradient(90deg, transparent 49.3%, rgba(72, 58, 42, 0.07) 49.9%, rgba(255, 253, 248, 0.65) 50.3%, transparent 51.1%),
+    /* Soft diagonal wrinkle light & shadow */
+    linear-gradient(128deg, rgba(64, 52, 38, 0.05) 0%, transparent 28%, rgba(255, 252, 245, 0.55) 41%, rgba(64, 52, 38, 0.065) 44%, transparent 62%, rgba(64, 52, 38, 0.045) 100%),
+    url("assets/paper-creased.webp");
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  background-position: center;
+  background-blend-mode: normal, normal, normal, multiply;
+  border: 1px solid rgba(164, 148, 122, 0.45);
+  box-shadow:
+    0 18px 34px -26px rgba(32, 28, 24, 0.42),
+    0 3px 8px -5px rgba(32, 28, 24, 0.16),
+    inset 0 0 42px rgba(120, 100, 72, 0.08);
+  clip-path: polygon(
+    0% 0.6%, 7% 0%, 16% 0.5%, 27% 0.1%, 39% 0.6%, 52% 0%, 66% 0.5%, 79% 0.1%, 91% 0.6%, 100% 0.2%,
+    99.7% 28%, 100% 56%, 99.6% 84%, 100% 99.4%,
+    89% 100%, 76% 99.4%, 63% 99.9%, 49% 99.4%, 35% 100%, 21% 99.5%, 9% 99.9%, 0% 99.3%,
+    0.3% 71%, 0% 42%, 0.4% 16%
+  );
+}
 
 /* Hand-drawn oxblood pen circle on "big brain time" */
 .pen-circled {
@@ -455,19 +487,26 @@ code {
 .clippings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem 1.45rem;
+  gap: 1.45rem 1.55rem;
 }
 .clipping {
   position: relative;
-  background: var(--paper-card);
+  background-color: #fcf9f2;
+  background-image:
+    linear-gradient(162deg, transparent 0%, rgba(74, 58, 40, 0.045) 48%, rgba(255, 253, 248, 0.5) 50%, transparent 56%),
+    url("assets/paper-creased.webp");
+  background-size: 100% 100%, 420px auto;
+  background-blend-mode: normal, multiply;
   border: 1px solid var(--rule-strong);
   padding: 1.35rem 1.35rem 1.15rem;
   border-radius: 2px;
-  box-shadow: 0 8px 20px -16px rgba(32, 28, 24, 0.42);
+  box-shadow:
+    0 10px 18px -14px rgba(32, 28, 24, 0.44),
+    4px 6px 0 -4px rgba(213, 203, 184, 0.35);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
 }
 /* Little translucent masking tape strip */
 .clipping::before {
@@ -478,12 +517,17 @@ code {
   width: 58px;
   height: 16px;
   transform: translateX(-50%) rotate(-1.5deg);
-  background: rgba(217, 203, 173, 0.58);
-  border: 1px solid rgba(168, 152, 122, 0.35);
+  background: rgba(217, 203, 173, 0.68);
+  border: 1px solid rgba(168, 152, 122, 0.42);
+  box-shadow: 0 2px 3px -2px rgba(32, 28, 24, 0.25);
 }
-.clipping.is-tilted-l { transform: rotate(-0.6deg); }
-.clipping.is-tilted-r { transform: rotate(0.7deg); }
-.clipping:hover { transform: rotate(0deg) translateY(-2px); border-color: var(--oxblood); }
+.clipping.is-tilted-l { transform: rotate(-0.85deg); }
+.clipping.is-tilted-r { transform: rotate(0.95deg); }
+.clipping:hover {
+  transform: rotate(0deg) translateY(-3px);
+  border-color: var(--oxblood);
+  box-shadow: 0 16px 26px -18px rgba(32, 28, 24, 0.48);
+}
 
 .clip-top {
   display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
@@ -495,13 +539,19 @@ code {
 .clipping strong { color: var(--ink); font-weight: 600; }
 .clip-links { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.74rem; color: var(--ink-muted); }
 
-/* Passion / RSI Sketchbook Spread */
+/* Passion / RSI Sketchbook Spread — subtle creased zine texture */
 .rsi-plate {
+  position: relative;
   margin: 0 0 2rem;
-  padding: 1.1rem 1.15rem 0.9rem;
-  background: #fcfaf4;
+  padding: 1.15rem 1.2rem 0.9rem;
+  background-color: #fcf9f2;
+  background-image:
+    linear-gradient(90deg, transparent 49.4%, rgba(72, 58, 42, 0.065) 49.9%, rgba(255, 253, 248, 0.65) 50.25%, transparent 51.2%),
+    url("assets/paper-creased.webp");
+  background-size: 100% 100%, cover;
+  background-blend-mode: normal, multiply;
   border: 1px solid var(--rule-strong);
-  box-shadow: 0 12px 28px -22px rgba(32, 28, 24, 0.45);
+  box-shadow: 0 14px 28px -22px rgba(32, 28, 24, 0.48), inset 0 0 32px rgba(120, 100, 72, 0.06);
   overflow-x: auto;
 }
 .rsi-svg {
@@ -527,12 +577,18 @@ code {
 }
 
 .analogy-note {
-  padding: 1.35rem 1.5rem;
-  background: var(--paper-card);
+  padding: 1.4rem 1.55rem;
+  background-color: #faf5ea;
+  background-image:
+    linear-gradient(180deg, transparent 54%, rgba(72, 58, 42, 0.065) 54.6%, rgba(255, 253, 248, 0.62) 55.2%, transparent 56.5%),
+    url("assets/paper-creased.webp");
+  background-size: 100% 100%, cover;
+  background-blend-mode: normal, multiply;
   border-left: 3px solid var(--oxblood);
-  border-top: 1px solid var(--rule);
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-strong);
+  border-right: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  box-shadow: 0 10px 24px -20px rgba(32, 28, 24, 0.38);
   margin-bottom: 1.75rem;
 }
 .analogy-kicker { display: block; color: var(--oxblood); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
@@ -605,6 +661,7 @@ code {
 @media (max-width: 780px) {
   .intro-grid { grid-template-columns: 1fr; }
   .author-plate { max-width: 190px; order: -1; }
+  .brain-chapter { margin-inline: 0; }
   .notes-three, .credentials-two-col, .toolbox-list, .contact-split, .clippings-grid, .scenarios-grid { grid-template-columns: 1fr; }
   .clipping.is-tilted-l, .clipping.is-tilted-r { transform: none; }
   .horizon-strip { grid-template-columns: 1fr 1fr; }
@@ -629,3 +686,286 @@ code {
 @media (max-width: 640px) {
   .works-cards, .horizon-strip { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Theme Toggle Button & Folded Postcard Dog-Ear
+   ========================================================================== */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.34rem 0.68rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: var(--paper-card);
+  transition: border-color 160ms var(--ease), background 160ms var(--ease);
+}
+.theme-toggle:hover { border-color: var(--oxblood); }
+.chalk-dots { display: inline-flex; gap: 3px; }
+.chalk-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; }
+.chalk-dots i:nth-child(1) { background: #e8cf68; }
+.chalk-dots i:nth-child(2) { background: #e07b6e; }
+.chalk-dots i:nth-child(3) { background: #77b58a; }
+
+/* Extra paper-creased texture & dog-ear corner on Postcard + Shelf highlight */
+.shelf-highlight {
+  background-color: #faf5ea;
+  background-image:
+    linear-gradient(125deg, transparent 42%, rgba(72, 58, 42, 0.05) 48%, rgba(255, 253, 248, 0.55) 50%, transparent 56%),
+    url("assets/paper-creased.webp");
+  background-size: 100% 100%, 600px auto;
+  background-blend-mode: normal, multiply;
+}
+.postcard-form {
+  position: relative;
+  background-color: #fcf9f2;
+  background-image: url("assets/paper-creased.webp");
+  background-size: 560px auto;
+  background-blend-mode: multiply;
+}
+.postcard-form::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #e7decb 48%, var(--paper) 50%);
+  box-shadow: -2px -2px 4px -2px rgba(32, 28, 24, 0.25);
+  pointer-events: none;
+}
+
+/* Theme-aware SVG classes (Paper defaults) */
+.pen-loop-path { stroke: var(--oxblood); opacity: 0.78; }
+.ink-arrow-head { fill: var(--oxblood); }
+.rsi-mk-ink { fill: #201c18; }
+.rsi-mk-accent { fill: #8f2627; }
+.rsi-mk-sky { fill: #61584f; }
+.rsi-grid-ticks line { stroke: #d5cbb8; stroke-width: 0.9; opacity: 0.6; }
+.rsi-box { fill: #fbf8f1; stroke: #201c18; stroke-width: 1.8; }
+.rsi-box-sky { stroke: #201c18; }
+.rsi-box-gate { fill: #f6e9e8; stroke: #8f2627; stroke-width: 2; }
+.rsi-box-next { stroke: #201c18; }
+.rsi-box-human { fill: #eef3ee; stroke: #2e5938; stroke-width: 1.5; }
+.rsi-label-bg { fill: #f6f1e7; stroke: #d5cbb8; stroke-width: 1; }
+.rsi-line-ink { stroke: #201c18; stroke-width: 1.7; fill: none; }
+.rsi-line-sky { stroke: #201c18; stroke-width: 1.7; fill: none; }
+.rsi-line-accent { stroke: #8f2627; stroke-width: 1.7; fill: none; }
+.rsi-arc { stroke: #8f2627; stroke-width: 2; fill: none; }
+.rsi-line-fail { stroke: #61584f; stroke-width: 1.4; fill: none; }
+.rsi-line-human { stroke: #2e5938; stroke-width: 1.35; fill: none; }
+.rsi-node-title.rsi-sky, .rsi-node-title.rsi-yellow { fill: var(--ink); }
+.rsi-margin-note.rsi-lav { fill: var(--oxblood); }
+
+/* ==========================================================================
+   DARK THEME — Multi-Color Chalk on Matte Slate Blackboard
+   Palette: White · Butter-Yellow · Coral · Mint · Sky-Blue · Lavender
+   ========================================================================== */
+[data-theme="dark"] {
+  --paper: #1a231e;
+  --paper-soft: #222e27;
+  --paper-card: #212c26;
+  --ink: #eeece2;          /* white chalk — ~12.8:1 */
+  --ink-body: #dfdCD0;     /* soft white chalk — ~11.1:1 */
+  --ink-muted: #b2b8af;    /* dusty pale chalk — ~7.3:1 */
+  --rule: rgba(238, 236, 226, 0.22);
+  --rule-strong: rgba(238, 236, 226, 0.38);
+
+  --oxblood: #f0d97c;      /* butter-yellow chalk primary accent — ~10.8:1 */
+  --oxblood-dark: #e6c957;
+  --oxblood-tint: rgba(240, 217, 124, 0.1);
+  --sage: #9cd4ae;         /* mint chalk — ~9.1:1 */
+
+  --chalk-white: #eeece2;
+  --chalk-yellow: #f0d97c;
+  --chalk-coral: #f09e91;  /* coral-pink chalk — ~7.6:1 */
+  --chalk-mint: #9cd4ae;   /* mint chalk — ~9.1:1 */
+  --chalk-sky: #94c8e8;    /* sky-blue chalk — ~8.5:1 */
+  --chalk-lav: #c9b4e8;    /* lavender chalk — ~8.1:1 */
+}
+
+[data-theme="dark"] .paper-wrinkle {
+  background: url("assets/chalkboard-tex.webp") center / cover repeat-y;
+  mix-blend-mode: normal;
+  opacity: 0.92;
+  filter: none;
+}
+
+[data-theme="dark"] .paper-grain { opacity: 0.04; }
+
+/* Wooden chalkboard rail edge on left spine */
+[data-theme="dark"] .spine-stripe {
+  width: 6px;
+  background: linear-gradient(90deg, #5d432e 0%, #7d5c3f 55%, #463222 100%);
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(26, 35, 30, 0.88);
+}
+
+[data-theme="dark"] ::selection { background: var(--chalk-yellow); color: #1a231e; }
+[data-theme="dark"] code { background: rgba(148, 200, 232, 0.12); color: var(--chalk-sky); }
+
+/* Chalky typography hierarchy using different colored chalks */
+[data-theme="dark"] .wordmark .ink-red { color: var(--chalk-coral); }
+[data-theme="dark"] .book-title em { color: var(--chalk-yellow); text-shadow: 0 0 1px rgba(240, 217, 124, 0.35); }
+[data-theme="dark"] .chapter-num { color: var(--chalk-sky); }
+[data-theme="dark"] .chapter-head h2 { color: var(--chalk-white); }
+[data-theme="dark"] .intro-lead strong { color: var(--chalk-yellow); }
+[data-theme="dark"] .running-head { color: var(--chalk-mint); }
+[data-theme="dark"] .site-nav a.active { text-decoration-color: var(--chalk-yellow); }
+[data-theme="dark"] .nav-cv { border-color: var(--chalk-mint); color: var(--chalk-mint) !important; }
+[data-theme="dark"] .nav-cv:hover { background: var(--chalk-mint); color: #1a231e !important; }
+[data-theme="dark"] .theme-toggle { background: rgba(238, 236, 226, 0.06); border-color: var(--rule-strong); color: var(--chalk-yellow); }
+[data-theme="dark"] .btn-ink { background: var(--chalk-yellow); color: #1a231e; font-weight: 600; }
+[data-theme="dark"] .btn-ink:hover { background: var(--chalk-mint); color: #1a231e; }
+[data-theme="dark"] .btn-paper { background: transparent; border: 1.5px dashed var(--rule-strong); color: var(--chalk-white); }
+[data-theme="dark"] .btn-paper:hover { border-color: var(--chalk-sky); color: var(--chalk-sky); }
+[data-theme="dark"] .quiet-links a:nth-of-type(1) { color: var(--chalk-sky); }
+[data-theme="dark"] .quiet-links a:nth-of-type(2) { color: var(--chalk-mint); }
+[data-theme="dark"] .quiet-links a:nth-of-type(3) { color: var(--chalk-coral); }
+[data-theme="dark"] .link-btn { color: var(--chalk-yellow); }
+
+/* Chalkboard Author Plate */
+[data-theme="dark"] .plate-frame {
+  background: rgba(238, 236, 226, 0.06);
+  border: 1.5px dashed var(--rule-strong);
+  box-shadow: none;
+}
+
+/* Chapter I Mindset — 3 distinct chalk colors */
+[data-theme="dark"] .margin-note:nth-child(1) { border-top-color: var(--chalk-yellow); }
+[data-theme="dark"] .margin-note:nth-child(1) .note-roman,
+[data-theme="dark"] .margin-note:nth-child(1) h3 { color: var(--chalk-yellow); }
+[data-theme="dark"] .margin-note:nth-child(2) { border-top-color: var(--chalk-sky); }
+[data-theme="dark"] .margin-note:nth-child(2) .note-roman,
+[data-theme="dark"] .margin-note:nth-child(2) h3 { color: var(--chalk-sky); }
+[data-theme="dark"] .margin-note:nth-child(3) { border-top-color: var(--chalk-mint); }
+[data-theme="dark"] .margin-note:nth-child(3) .note-roman,
+[data-theme="dark"] .margin-note:nth-child(3) h3 { color: var(--chalk-mint); }
+
+/* Chapter II Works Index — color-coded stamps & chalk underlines */
+[data-theme="dark"] .stamp.is-active { color: var(--chalk-mint); border-color: rgba(156, 212, 174, 0.55); background: rgba(156, 212, 174, 0.08); }
+[data-theme="dark"] .stamp.is-published { color: var(--chalk-coral); border-color: rgba(240, 158, 145, 0.55); background: rgba(240, 158, 145, 0.08); }
+[data-theme="dark"] .stamp.is-shipped { color: var(--chalk-yellow); border-color: rgba(240, 217, 124, 0.5); }
+[data-theme="dark"] .stamp.is-archived { color: var(--chalk-sky); border-color: rgba(148, 200, 232, 0.42); }
+[data-theme="dark"] .index-year { color: var(--chalk-sky); }
+[data-theme="dark"] .index-row:hover { background: rgba(238, 236, 226, 0.05); }
+[data-theme="dark"] .switch-btn.active { background: var(--chalk-yellow); color: #1a231e; }
+[data-theme="dark"] .paper-card { background: rgba(26, 35, 30, 0.72); border: 1.5px dashed var(--rule-strong); }
+[data-theme="dark"] .paper-card:hover { border-color: var(--chalk-yellow); }
+
+/* Notebook Sketch on Chalkboard */
+[data-theme="dark"] .figure-box { background: rgba(20, 28, 24, 0.65); border: 1.5px dashed var(--rule-strong); }
+[data-theme="dark"] .ink-node rect { fill: rgba(26, 35, 30, 0.85); stroke: var(--chalk-white); }
+[data-theme="dark"] .ink-node.is-accent rect { stroke: var(--chalk-yellow); fill: rgba(240, 217, 124, 0.1); }
+[data-theme="dark"] .ink-edge { stroke: rgba(238, 236, 226, 0.35); }
+[data-theme="dark"] .ink-edge-flow { stroke: var(--chalk-coral); }
+[data-theme="dark"] .ink-edge-label { fill: var(--chalk-sky); }
+[data-theme="dark"] .ink-arrow-head { fill: var(--chalk-coral); }
+
+/* Chapter III Big Brain Time — chalked-out box with multi-color chalk cards! */
+[data-theme="dark"] .brain-chapter {
+  background-color: rgba(20, 28, 24, 0.52);
+  background-image: url("assets/chalkboard-tex.webp");
+  background-blend-mode: overlay;
+  border: 2px dashed rgba(240, 217, 124, 0.45);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25);
+  clip-path: none;
+}
+[data-theme="dark"] .pen-circled { color: var(--chalk-yellow); }
+[data-theme="dark"] .pen-loop-path { stroke: var(--chalk-coral); opacity: 0.9; }
+[data-theme="dark"] .clipping {
+  background: rgba(26, 35, 30, 0.78);
+  border: 1.5px dashed var(--rule-strong);
+  box-shadow: none;
+}
+[data-theme="dark"] .clipping::before { background: rgba(240, 217, 124, 0.22); border-color: rgba(240, 217, 124, 0.4); }
+[data-theme="dark"] .clipping:nth-child(1) { border-color: rgba(240, 217, 124, 0.55); }
+[data-theme="dark"] .clipping:nth-child(1) .clip-tag, [data-theme="dark"] .clipping:nth-child(1) h3 { color: var(--chalk-yellow); }
+[data-theme="dark"] .clipping:nth-child(2) { border-color: rgba(240, 158, 145, 0.55); }
+[data-theme="dark"] .clipping:nth-child(2) .clip-tag, [data-theme="dark"] .clipping:nth-child(2) h3 { color: var(--chalk-coral); }
+[data-theme="dark"] .clipping:nth-child(3) { border-color: rgba(148, 200, 232, 0.55); }
+[data-theme="dark"] .clipping:nth-child(3) .clip-tag, [data-theme="dark"] .clipping:nth-child(3) h3 { color: var(--chalk-sky); }
+[data-theme="dark"] .clipping:nth-child(4) { border-color: rgba(156, 212, 174, 0.55); }
+[data-theme="dark"] .clipping:nth-child(4) .clip-tag, [data-theme="dark"] .clipping:nth-child(4) h3 { color: var(--chalk-mint); }
+[data-theme="dark"] .clipping:nth-child(5) { border-color: rgba(201, 180, 232, 0.55); }
+[data-theme="dark"] .clipping:nth-child(5) .clip-tag, [data-theme="dark"] .clipping:nth-child(5) h3 { color: var(--chalk-lav); }
+[data-theme="dark"] .clipping:nth-child(6) { border-color: rgba(240, 217, 124, 0.55); }
+[data-theme="dark"] .clipping:nth-child(6) .clip-tag, [data-theme="dark"] .clipping:nth-child(6) h3 { color: var(--chalk-yellow); }
+
+/* Chapter IV RSI Chalkboard Diagram — 6-color chalk classroom magic! */
+[data-theme="dark"] .rsi-plate {
+  background: rgba(18, 25, 21, 0.72);
+  border: 1.5px dashed var(--rule-strong);
+  box-shadow: none;
+}
+[data-theme="dark"] .rsi-mk-ink { fill: var(--chalk-white); }
+[data-theme="dark"] .rsi-mk-accent { fill: var(--chalk-coral); }
+[data-theme="dark"] .rsi-mk-sky { fill: var(--chalk-sky); }
+[data-theme="dark"] .rsi-grid-ticks line { stroke: rgba(238, 236, 226, 0.22); }
+[data-theme="dark"] .rsi-box { fill: rgba(26, 35, 30, 0.85); stroke: var(--chalk-white); }
+[data-theme="dark"] .rsi-box-sky { stroke: var(--chalk-sky); fill: rgba(148, 200, 232, 0.08); }
+[data-theme="dark"] .rsi-box-gate { stroke: var(--chalk-coral); fill: rgba(240, 158, 145, 0.12); }
+[data-theme="dark"] .rsi-box-next { stroke: var(--chalk-yellow); fill: rgba(240, 217, 124, 0.1); }
+[data-theme="dark"] .rsi-box-human { stroke: var(--chalk-mint); fill: rgba(156, 212, 174, 0.1); }
+[data-theme="dark"] .rsi-label-bg { fill: #1a231e; stroke: rgba(240, 217, 124, 0.45); }
+[data-theme="dark"] .rsi-line-ink { stroke: var(--chalk-white); }
+[data-theme="dark"] .rsi-line-sky { stroke: var(--chalk-sky); }
+[data-theme="dark"] .rsi-line-accent { stroke: var(--chalk-coral); }
+[data-theme="dark"] .rsi-arc { stroke: var(--chalk-yellow); }
+[data-theme="dark"] .rsi-line-fail { stroke: var(--chalk-sky); }
+[data-theme="dark"] .rsi-line-human { stroke: var(--chalk-mint); }
+[data-theme="dark"] .rsi-node-title.rsi-red, [data-theme="dark"] .rsi-node-tiny.rsi-red { fill: var(--chalk-coral); }
+[data-theme="dark"] .rsi-node-title.rsi-sky { fill: var(--chalk-sky); }
+[data-theme="dark"] .rsi-node-title.rsi-yellow { fill: var(--chalk-yellow); }
+[data-theme="dark"] .rsi-arc-label { fill: var(--chalk-yellow); }
+[data-theme="dark"] .rsi-small-note { fill: var(--chalk-sky); }
+[data-theme="dark"] .rsi-human-label { fill: var(--chalk-mint); }
+[data-theme="dark"] .rsi-margin-note { fill: var(--chalk-coral); }
+[data-theme="dark"] .rsi-margin-note.rsi-lav { fill: var(--chalk-lav); }
+
+/* Analogy, 5-year Horizon & Scenarios on Chalkboard */
+[data-theme="dark"] .analogy-note {
+  background: rgba(20, 28, 24, 0.62);
+  border-color: var(--rule-strong);
+  border-left-color: var(--chalk-yellow);
+  box-shadow: none;
+}
+[data-theme="dark"] .horizon-step { background: rgba(26, 35, 30, 0.72); }
+[data-theme="dark"] .horizon-step:nth-child(1) .h-yr { color: var(--chalk-white); }
+[data-theme="dark"] .horizon-step:nth-child(2) .h-yr { color: var(--chalk-sky); }
+[data-theme="dark"] .horizon-step:nth-child(3) .h-yr { color: var(--chalk-mint); }
+[data-theme="dark"] .horizon-step.is-peak { background: rgba(240, 217, 124, 0.12); border-color: rgba(240, 217, 124, 0.45); }
+[data-theme="dark"] .horizon-step.is-peak .h-yr { color: var(--chalk-yellow); }
+
+[data-theme="dark"] .scenario { background: rgba(20, 28, 24, 0.68); border: 1.5px dashed var(--rule-strong); border-top-style: solid; border-top-width: 3px; }
+[data-theme="dark"] .scenario.is-good { border-top-color: var(--chalk-mint); }
+[data-theme="dark"] .scenario.is-good .scenario-label, [data-theme="dark"] .scenario.is-good h3 { color: var(--chalk-mint); }
+[data-theme="dark"] .scenario.is-good .paper-bullets li::before { color: var(--chalk-mint); }
+[data-theme="dark"] .scenario.is-risk { border-top-color: var(--chalk-coral); }
+[data-theme="dark"] .scenario.is-risk .scenario-label, [data-theme="dark"] .scenario.is-risk h3 { color: var(--chalk-coral); }
+[data-theme="dark"] .scenario.is-risk .paper-bullets li::before { color: var(--chalk-coral); }
+[data-theme="dark"] .passion-thesis { border-left-color: var(--chalk-lav); }
+[data-theme="dark"] .passion-thesis em { color: var(--chalk-yellow); }
+
+/* Experience, Shelf, Logbook, Toolbox & Contact on Chalkboard */
+[data-theme="dark"] .award-inline { color: var(--chalk-yellow); }
+[data-theme="dark"] .shelf-highlight { background: rgba(240, 158, 145, 0.08); border-color: var(--rule-strong); border-left-color: var(--chalk-coral); }
+[data-theme="dark"] .shelf-tag { color: var(--chalk-coral); }
+[data-theme="dark"] .log-kind { color: var(--chalk-sky); }
+[data-theme="dark"] .mini-head, [data-theme="dark"] .toolbox-list dt { color: var(--chalk-yellow); }
+[data-theme="dark"] .off-clock { color: var(--chalk-lav); }
+[data-theme="dark"] .postcard-form { background: rgba(20, 28, 24, 0.72); border: 1.5px dashed var(--rule-strong); box-shadow: none; }
+[data-theme="dark"] .postcard-form::after { background: linear-gradient(135deg, rgba(240, 217, 124, 0.25) 48%, #1a231e 50%); box-shadow: none; }
+[data-theme="dark"] .postcard-form input, [data-theme="dark"] .postcard-form textarea { background: rgba(26, 35, 30, 0.85); color: var(--chalk-white); border-color: var(--rule-strong); }
+[data-theme="dark"] .postcard-form input::placeholder, [data-theme="dark"] .postcard-form textarea::placeholder { color: #9ea69d; }
+[data-theme="dark"] .postcard-form input:focus, [data-theme="dark"] .postcard-form textarea:focus { border-color: var(--chalk-yellow); background: #18211c; }
+
+/* Chalkboard Modal & Toast */
+[data-theme="dark"] .sheet-backdrop { background: rgba(10, 14, 12, 0.72); }
+[data-theme="dark"] .reading-sheet { background: #1e2822; border-color: var(--rule-strong); border-top-color: var(--chalk-yellow); }
+[data-theme="dark"] .sheet-note { color: var(--chalk-coral); background: rgba(240, 158, 145, 0.1); border-left-color: var(--chalk-coral); }
+[data-theme="dark"] .toast { background: var(--chalk-yellow); color: #1a231e; font-weight: 500; }

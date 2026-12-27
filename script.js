@@ -332,7 +332,7 @@
 
     const defs = el('defs');
     const mk = el('marker', { id: 'inkArrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
-    mk.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: '#8F2627' }));
+    mk.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', class: 'ink-arrow-head' }));
     defs.appendChild(mk);
     archSvg.appendChild(defs);
 
@@ -451,6 +451,33 @@
       showToast('Copy failed');
     }
   });
+
+  /* ---------- Paper (Light) ↔ Chalk (Dark) Theme Toggle ---------- */
+  const themeToggle = document.getElementById('themeToggle');
+  const themeToggleLabel = document.getElementById('themeToggleLabel');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const syncThemeUI = () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeToggleLabel) themeToggleLabel.textContent = isDark ? 'Paper' : 'Chalk';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to Paper light theme' : 'Switch to Chalk dark theme');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#1A231E' : '#F5F0E6');
+  };
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
+      syncThemeUI();
+      showToast(next === 'dark' ? 'Chalkboard theme on' : 'Paper theme on');
+      trackEvent('theme_toggle', next);
+    });
+  }
+  syncThemeUI();
 
   /* ---------- Load Single-Source Data ---------- */
   const init = async () => {
