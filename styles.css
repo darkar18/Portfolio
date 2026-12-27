@@ -202,12 +202,15 @@ code {
 /* Author Plate (inside-cover monochrome portrait) */
 .author-plate { margin: 0; }
 .plate-frame {
-  background: var(--paper-card);
-  border: 1px solid var(--rule);
-  padding: 7px;
-  box-shadow: 0 6px 20px -14px rgba(32, 28, 24, 0.35);
+  background: #fbf8f1;
+  border: 1px solid var(--rule-strong);
+  padding: 6px;
+  box-shadow: 0 8px 22px -14px rgba(32, 28, 24, 0.38);
+  transform: rotate(1deg);
+  transition: transform 220ms var(--ease);
 }
-.plate-frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; filter: grayscale(100%) contrast(1.04) sepia(8%); }
+.plate-frame:hover { transform: rotate(0deg); }
+.plate-frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; }
 .author-plate figcaption {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem;
   margin-top: 0.55rem; font-size: 0.72rem; color: var(--ink-muted);
