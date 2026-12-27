@@ -435,31 +435,6 @@ code {
 
 .intro, .brain-chapter { position: relative; }
 
-/* Real desk props blended cleanly onto warm paper */
-.desk-prop {
-  position: absolute;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  user-select: none;
-  z-index: 1;
-}
-
-.prop-pen {
-  width: 118px;
-  right: -136px;
-  top: 26px;
-  transform: rotate(10deg);
-  opacity: 0.92;
-}
-
-.prop-scrap {
-  width: 146px;
-  right: -158px;
-  top: 12px;
-  transform: rotate(-7deg);
-  opacity: 0.9;
-}
-
 /* Hand-drawn oxblood pen circle on "big brain time" */
 .pen-circled {
   position: relative;
@@ -523,15 +498,26 @@ code {
 /* Passion / RSI Sketchbook Spread */
 .rsi-plate {
   margin: 0 0 2rem;
-  padding: 1rem 1rem 0.85rem;
+  padding: 1.1rem 1.15rem 0.9rem;
   background: #fcfaf4;
   border: 1px solid var(--rule-strong);
   box-shadow: 0 12px 28px -22px rgba(32, 28, 24, 0.45);
+  overflow-x: auto;
 }
-.rsi-plate img {
-  width: 100%;
-  mix-blend-mode: multiply;
+.rsi-svg {
+  display: block;
+  min-width: 620px;
+  height: auto;
 }
+.rsi-node-title { font-family: var(--font-serif); font-size: 16.5px; font-weight: 600; fill: var(--ink); }
+.rsi-node-title.rsi-red { fill: var(--oxblood); }
+.rsi-node-sub { font-family: var(--font-mono); font-size: 10.5px; fill: var(--ink-body); }
+.rsi-node-tiny { font-family: var(--font-sans); font-size: 10.5px; fill: var(--ink-muted); }
+.rsi-node-tiny.rsi-red { fill: var(--oxblood); font-weight: 500; }
+.rsi-arc-label { font-family: var(--font-mono); font-size: 10.5px; fill: var(--oxblood); font-weight: 500; }
+.rsi-small-note { font-family: var(--font-mono); font-size: 9.8px; fill: var(--ink-muted); }
+.rsi-human-label { font-family: var(--font-mono); font-size: 10.5px; fill: var(--sage); font-weight: 500; }
+.rsi-margin-note { font-family: var(--font-serif); font-style: italic; font-size: 12.5px; fill: var(--oxblood); }
 .rsi-plate figcaption {
   margin-top: 0.65rem;
   padding-top: 0.6rem;
@@ -615,17 +601,10 @@ code {
   .ink-edge-flow { animation: none; }
 }
 
-/* Hide side-margin desk props gracefully on narrower laptops */
-@media (max-width: 1200px) {
-  .prop-pen { right: -12px; top: auto; bottom: 8px; width: 78px; opacity: 0.55; }
-  .prop-scrap { display: none; }
-}
-
 /* Responsive */
 @media (max-width: 780px) {
   .intro-grid { grid-template-columns: 1fr; }
   .author-plate { max-width: 190px; order: -1; }
-  .prop-pen { display: none; }
   .notes-three, .credentials-two-col, .toolbox-list, .contact-split, .clippings-grid, .scenarios-grid { grid-template-columns: 1fr; }
   .clipping.is-tilted-l, .clipping.is-tilted-r { transform: none; }
   .horizon-strip { grid-template-columns: 1fr 1fr; }
